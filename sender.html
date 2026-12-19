@@ -10,7 +10,7 @@
 <style>
 :root{--coklat:#5C3D2E;--coklat2:#3E2A20;--terra:#B96A44;--krem:#FFF8EE;--emas:#C6A15B}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Jost',sans-serif;background:linear-gradient(180deg,#FFF3E2,var(--krem));color:var(--coklat);max-width:560px;margin:0 auto;padding:28px 18px 60px}
+body{font-family:'Jost',sans-serif;background:linear-gradient(180deg,#FFF3E2,var(--krem));color:var(--coklat);max-width:560px;margin:0 auto;padding:28px 18px 130px}
 h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:48px;text-align:center;line-height:1.1}
 .sub{text-align:center;letter-spacing:4px;text-transform:uppercase;font-size:11px;margin:6px 0 26px}
 .kartu{background:#fff;border:1px solid #C6A15B66;border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 14px 34px #5C3D2E1a}
@@ -19,19 +19,30 @@ label:first-child{margin-top:0}
 input,textarea{width:100%;padding:14px;border:1px solid #5C3D2E40;border-radius:14px;font-family:'Jost';font-size:15px;background:#FFFDF8;color:var(--coklat);outline:none}
 input:focus,textarea:focus{border-color:var(--terra)}
 small{display:block;margin-top:7px;line-height:1.6;opacity:.8}
-.btn{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:99px;background:var(--terra);color:#fff;font-family:'Jost';font-size:16px;font-weight:500;cursor:pointer;border:1px solid var(--emas)}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border-radius:99px;background:var(--terra);color:#fff;font-family:'Jost';font-size:16px;font-weight:500;cursor:pointer;border:1px solid var(--emas)}
 .btn:active{transform:scale(.97)}
 .btn.abu{background:#fff;color:var(--coklat)}
+.btn.wa{background:#25D366;border-color:#25D366}
 .hasil-head{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 14px}
 .hasil-head h2{font-family:'Cormorant Garamond',serif;font-size:30px}
 .tamu{background:#fff;border:1px solid #C6A15B55;border-left:4px solid var(--terra);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 10px 26px #5C3D2E14}
 .tamu.terkirim{opacity:.55;border-left-color:#3E9B4F}
+.tamu.aktif{outline:2px solid #25D366}
 .tamu h3{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1}
 .tamu .link{font-size:12.5px;word-break:break-all;background:var(--krem);border:1px dashed #C6A15B88;border-radius:10px;padding:10px;margin:12px 0;line-height:1.6}
 .aksi{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .aksi button,.aksi a{padding:12px 6px;border-radius:99px;border:1px solid var(--emas);font-family:'Jost';font-size:14px;text-align:center;text-decoration:none;cursor:pointer;background:#fff;color:var(--coklat)}
 .aksi .wa{background:#25D366;border-color:#25D366;color:#fff;font-weight:500;grid-column:span 2}
 .kosong{text-align:center;padding:34px 18px;opacity:.75;line-height:1.7}
+
+/* BAR KIRIM BERUNTUN */
+#barKirim{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;background:var(--coklat2);color:#fff;padding:16px 18px calc(16px + env(safe-area-inset-bottom));z-index:99;box-shadow:0 -12px 34px #0004}
+#barKirim .info{display:flex;justify-content:space-between;font-size:14px;margin-bottom:9px}
+#progres{height:8px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-bottom:13px}
+#progresIsi{height:100%;width:0;background:#25D366;border-radius:99px;transition:width .4s}
+#barKirim .tombol{display:grid;grid-template-columns:1fr auto;gap:9px}
+#btnLanjut{padding:15px;border:0;border-radius:99px;background:#25D366;color:#fff;font-family:'Jost';font-size:16px;font-weight:500;cursor:pointer}
+#btnStop{padding:15px 20px;border:1px solid #ffffff66;border-radius:99px;background:transparent;color:#fff;font-family:'Jost';font-size:15px;cursor:pointer}
 footer{text-align:center;font-size:13px;margin-top:34px}
 footer div{width:50px;height:1px;background:var(--emas);margin:0 auto 16px}
 </style>
@@ -43,8 +54,8 @@ footer div{width:50px;height:1px;background:var(--emas);margin:0 auto 16px}
 
 <div class="kartu">
   <label>Link undangan</label>
-  <input id="baseUrl" placeholder="https://username.github.io/undangan-template-3-beach-sunset/">
-  <small>Otomatis keisi dari alamat halaman ini. Ganti kalo link undangannya beda.</small>
+  <input id="baseUrl" placeholder="https://undangan-template-4-beach-sunset.vercel.app/">
+  <small>Otomatis keisi dari alamat halaman ini.</small>
 
   <label>Isi pesan WhatsApp</label>
   <textarea id="pesan" rows="11">Assalamu'alaikum Warahmatullahi Wabarakatuh
@@ -66,15 +77,17 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
 Wassalamu'alaikum Warahmatullahi Wabarakatuh
 Kami yang berbahagia,
 Arga & Laras</textarea>
-  <small><b>{nama}</b> dan <b>{link}</b> bakal keganti otomatis per tamu. Jangan dihapus ya.</small>
+  <small><b>{nama}</b> dan <b>{link}</b> keganti otomatis per tamu.</small>
 
   <label>Daftar tamu</label>
-  <textarea id="daftar" rows="8" placeholder="Budi Santoso
-Siti Rahma|081234567890
-Keluarga Besar Ahmad|6281234567891"></textarea>
-  <small>Satu tamu satu baris. Kalo ada nomor WA, tulis pake garis tegak: <b>Nama|08xxxxxxxxxx</b>. Tanpa nomor juga bisa, nanti tinggal copy pesannya.</small>
+  <textarea id="daftar" rows="8" placeholder="Budi Santoso|081234567890
+Siti Rahma|081234567891
+Keluarga Besar Ahmad|081234567892"></textarea>
+  <small>Buat kirim beruntun, tamunya <b>wajib ada nomor WA</b>: Nama|08xxxxxxxxxx, satu baris satu tamu.</small>
 
-  <button class="btn" onclick="buat()">Buat Link Undangan</button>
+  <button class="btn" onclick="buat()">1. Buat Link Undangan</button>
+  <button class="btn wa" onclick="mulaiBeruntun()">2. 🚀 Mulai Kirim Beruntun</button>
+  <button class="btn abu" onclick="salinNomor()">📋 Copy Semua Nomor (buat Broadcast WA)</button>
   <button class="btn abu" onclick="unduh()">⬇ Download Semua Link (.txt)</button>
 </div>
 
@@ -82,17 +95,27 @@ Keluarga Besar Ahmad|6281234567891"></textarea>
   <h2>Daftar Kirim</h2>
   <span id="jumlah">0 tamu</span>
 </div>
-<div id="hasil"><div class="kosong">Belum ada tamu.<br>Isi daftar di atas, terus klik Buat Link Undangan.</div></div>
+<div id="hasil"><div class="kosong">Belum ada tamu.<br>Isi daftar di atas, klik Buat Link, terus Mulai Kirim Beruntun.</div></div>
 
 <footer>
   <div></div>
   Undangan Website by undangandigital.id
 </footer>
 
+<div id="barKirim">
+  <div class="info"><span id="infoNama">Siap kirim</span><span id="infoHitung">0/0</span></div>
+  <div id="progres"><div id="progresIsi"></div></div>
+  <div class="tombol">
+    <button id="btnLanjut" onclick="kirimBerikutnya()">💬 Kirim ke Tamu Berikutnya</button>
+    <button id="btnStop" onclick="stopBeruntun()">Stop</button>
+  </div>
+</div>
+
 <script>
 let dataTamu = [];
+let antrian = [];
+let posisi = 0;
 
-// otomatis isi link undangan dari alamat sender.html ini
 document.getElementById('baseUrl').value =
   location.href.replace(/sender\.html.*$/, '');
 
@@ -107,9 +130,8 @@ function buat(){
   const template = document.getElementById('pesan').value;
   const baris = document.getElementById('daftar').value
     .split('\n').map(s=>s.trim()).filter(Boolean);
-
-  if(!base){ alert('Isi link undangannya dulu cuy'); return; }
-  if(!baris.length){ alert('Isi daftar tamunya dulu cuy'); return; }
+  if(!base){ alert('Isi link undangannya dulu cuy'); return false; }
+  if(!baris.length){ alert('Isi daftar tamunya dulu cuy'); return false; }
 
   const pemisah = base.includes('?') ? '&' : '?';
   dataTamu = baris.map(b=>{
@@ -118,7 +140,7 @@ function buat(){
     const nomor = rapikanNomor(nomorRaw);
     const link = base + pemisah + 'to=' + encodeURIComponent(nama);
     const pesan = template.replaceAll('{nama}', nama).replaceAll('{link}', link);
-    return {nama, nomor, link, pesan};
+    return {nama, nomor, link, pesan, terkirim:false};
   });
 
   document.getElementById('jumlah').textContent = dataTamu.length + ' tamu';
@@ -128,6 +150,7 @@ function buat(){
   dataTamu.forEach((t,i)=>{
     const kotak = document.createElement('div');
     kotak.className = 'tamu';
+    kotak.id = 'tamu-' + i;
     kotak.innerHTML =
       '<h3></h3><div class="link"></div><div class="aksi">' +
       (t.nomor ? '<a class="wa" target="_blank">💬 Kirim via WhatsApp</a>' : '') +
@@ -136,13 +159,12 @@ function buat(){
       '<button data-aksi="buka">👀 Lihat Undangan</button>' +
       '<button data-aksi="tandai">✓ Tandai Terkirim</button>' +
       '</div>';
-    kotak.querySelector('h3').textContent = (i+1) + '. ' + t.nama;
+    kotak.querySelector('h3').textContent = (i+1) + '. ' + t.nama + (t.nomor ? '' : ' (tanpa nomor)');
     kotak.querySelector('.link').textContent = t.link;
-
     const wa = kotak.querySelector('.wa');
     if(wa){
       wa.href = 'https://wa.me/' + t.nomor + '?text=' + encodeURIComponent(t.pesan);
-      wa.onclick = ()=> kotak.classList.add('terkirim');
+      wa.onclick = ()=> tandai(i, true);
     }
     kotak.querySelectorAll('button').forEach(btn=>{
       btn.onclick = ()=>{
@@ -150,16 +172,68 @@ function buat(){
         if(aksi === 'pesan') salin(t.pesan, 'Pesan buat ' + t.nama + ' kesalin!');
         if(aksi === 'link') salin(t.link, 'Link buat ' + t.nama + ' kesalin!');
         if(aksi === 'buka') window.open(t.link, '_blank');
-        if(aksi === 'tandai'){
-          kotak.classList.toggle('terkirim');
-          btn.textContent = kotak.classList.contains('terkirim') ? '↩ Batal Terkirim' : '✓ Tandai Terkirim';
-        }
+        if(aksi === 'tandai') tandai(i, !t.terkirim);
       };
     });
     hasil.appendChild(kotak);
   });
+  return true;
+}
 
-  hasil.scrollIntoView({behavior:'smooth'});
+function tandai(i, status){
+  dataTamu[i].terkirim = status;
+  document.getElementById('tamu-' + i).classList.toggle('terkirim', status);
+}
+
+/* ===== KIRIM BERUNTUN ===== */
+function mulaiBeruntun(){
+  if(!dataTamu.length && !buat()) return;
+  antrian = dataTamu.map((t,i)=>i).filter(i=>dataTamu[i].nomor && !dataTamu[i].terkirim);
+  if(!antrian.length){ alert('Gak ada tamu bernomor yang belum terkirim cuy'); return; }
+  posisi = 0;
+  document.getElementById('barKirim').style.display = 'block';
+  updateBar();
+  kirimBerikutnya();
+}
+
+function updateBar(){
+  const total = antrian.length;
+  document.getElementById('infoHitung').textContent = Math.min(posisi,total) + '/' + total;
+  document.getElementById('progresIsi').style.width = (total ? posisi/total*100 : 0) + '%';
+  if(posisi < total){
+    const t = dataTamu[antrian[posisi]];
+    document.getElementById('infoNama').textContent = 'Berikutnya: ' + t.nama;
+    document.getElementById('btnLanjut').textContent = '💬 Kirim ke ' + t.nama;
+  }else{
+    document.getElementById('infoNama').textContent = '🎉 Semua terkirim!';
+    document.getElementById('btnLanjut').textContent = 'Selesai, Tutup';
+  }
+}
+
+function kirimBerikutnya(){
+  if(posisi >= antrian.length){ stopBeruntun(); return; }
+  const i = antrian[posisi];
+  const t = dataTamu[i];
+  document.querySelectorAll('.tamu').forEach(el=>el.classList.remove('aktif'));
+  const kotak = document.getElementById('tamu-' + i);
+  kotak.classList.add('aktif');
+  kotak.scrollIntoView({behavior:'smooth', block:'center'});
+  tandai(i, true);
+  posisi++;
+  updateBar();
+  window.open('https://wa.me/' + t.nomor + '?text=' + encodeURIComponent(t.pesan), '_blank');
+}
+
+function stopBeruntun(){
+  document.getElementById('barKirim').style.display = 'none';
+  document.querySelectorAll('.tamu').forEach(el=>el.classList.remove('aktif'));
+}
+
+function salinNomor(){
+  if(!dataTamu.length && !buat()) return;
+  const nomor = dataTamu.filter(t=>t.nomor).map(t=>t.nomor).join('\n');
+  if(!nomor){ alert('Belum ada nomor tamu cuy'); return; }
+  salin(nomor, 'Semua nomor kesalin! Tinggal paste buat bikin Broadcast List di WA.');
 }
 
 function salin(teks, info){
@@ -167,7 +241,7 @@ function salin(teks, info){
 }
 
 function unduh(){
-  if(!dataTamu.length){ alert('Buat link-nya dulu cuy, baru bisa download'); return; }
+  if(!dataTamu.length && !buat()) return;
   const isi = dataTamu.map((t,i)=>
     (i+1) + '. ' + t.nama + (t.nomor ? ' (' + t.nomor + ')' : '') + '\n' + t.link
   ).join('\n\n');
