@@ -2,255 +2,384 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Sender Kit • Arga & Laras</title>
-<meta name="format-detection" content="telephone=no">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<title>Sender Kit - Arga & Laras</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--coklat:#5C3D2E;--coklat2:#3E2A20;--terra:#B96A44;--krem:#FFF8EE;--emas:#C6A15B}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Jost',sans-serif;background:linear-gradient(180deg,#FFF3E2,var(--krem));color:var(--coklat);max-width:560px;margin:0 auto;padding:28px 18px 130px}
-h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:48px;text-align:center;line-height:1.1}
-.sub{text-align:center;letter-spacing:4px;text-transform:uppercase;font-size:11px;margin:6px 0 26px}
-.kartu{background:#fff;border:1px solid #C6A15B66;border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 14px 34px #5C3D2E1a}
-label{display:block;font-weight:500;margin:16px 0 7px}
-label:first-child{margin-top:0}
-input,textarea{width:100%;padding:14px;border:1px solid #5C3D2E40;border-radius:14px;font-family:'Jost';font-size:15px;background:#FFFDF8;color:var(--coklat);outline:none}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Jost',sans-serif;background:linear-gradient(180deg,#FFF3E2,var(--krem));color:var(--coklat);padding:24px 16px 50px;max-width:560px;margin:0 auto}
+a{color:var(--terra) !important;text-decoration:none !important}
+h1{font-family:'Great Vibes',cursive;font-size:54px;line-height:1.1;text-align:center;margin:8px 0 4px;font-weight:400}
+.sub{text-align:center;font-size:11px;line-height:1.8;letter-spacing:3px;color:var(--terra);font-weight:500;margin-bottom:20px;padding:0 10px}
+.card{background:#fff;border:1.5px solid #C6A15B88;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px #5C3D2E14}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin-bottom:8px;font-weight:600}
+label{font-size:11px;font-weight:500;letter-spacing:1px;color:var(--terra)}
+input,select,textarea{width:100%;border:1.5px solid #C6A15B88;border-radius:12px;padding:12px;margin:6px 0 12px;font-family:inherit;background:#FFFDF8;color:var(--coklat);font-size:14px;outline:none}
 input:focus,textarea:focus{border-color:var(--terra)}
-small{display:block;margin-top:7px;line-height:1.6;opacity:.8}
-.btn{display:block;width:100%;margin-top:16px;padding:15px;border-radius:99px;background:var(--terra);color:#fff;font-family:'Jost';font-size:16px;font-weight:500;cursor:pointer;border:1px solid var(--emas)}
-.btn:active{transform:scale(.97)}
-.btn.abu{background:#fff;color:var(--coklat)}
-.btn.wa{background:#25D366;border-color:#25D366}
-.hasil-head{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 14px}
-.hasil-head h2{font-family:'Cormorant Garamond',serif;font-size:30px}
-.tamu{background:#fff;border:1px solid #C6A15B55;border-left:4px solid var(--terra);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 10px 26px #5C3D2E14}
-.tamu.terkirim{opacity:.55;border-left-color:#3E9B4F}
-.tamu.aktif{outline:2px solid #25D366}
-.tamu h3{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1}
-.tamu .link{font-size:12.5px;word-break:break-all;background:var(--krem);border:1px dashed #C6A15B88;border-radius:10px;padding:10px;margin:12px 0;line-height:1.6}
-.aksi{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.aksi button,.aksi a{padding:12px 6px;border-radius:99px;border:1px solid var(--emas);font-family:'Jost';font-size:14px;text-align:center;text-decoration:none;cursor:pointer;background:#fff;color:var(--coklat)}
-.aksi .wa{background:#25D366;border-color:#25D366;color:#fff;font-weight:500;grid-column:span 2}
-.kosong{text-align:center;padding:34px 18px;opacity:.75;line-height:1.7}
-
-/* BAR KIRIM BERUNTUN */
-#barKirim{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;background:var(--coklat2);color:#fff;padding:16px 18px calc(16px + env(safe-area-inset-bottom));z-index:99;box-shadow:0 -12px 34px #0004}
-#barKirim .info{display:flex;justify-content:space-between;font-size:14px;margin-bottom:9px}
-#progres{height:8px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-bottom:13px}
-#progresIsi{height:100%;width:0;background:#25D366;border-radius:99px;transition:width .4s}
-#barKirim .tombol{display:grid;grid-template-columns:1fr auto;gap:9px}
-#btnLanjut{padding:15px;border:0;border-radius:99px;background:#25D366;color:#fff;font-family:'Jost';font-size:16px;font-weight:500;cursor:pointer}
-#btnStop{padding:15px 20px;border:1px solid #ffffff66;border-radius:99px;background:transparent;color:#fff;font-family:'Jost';font-size:15px;cursor:pointer}
-footer{text-align:center;font-size:13px;margin-top:34px}
+input::placeholder,textarea::placeholder{color:#B9A08F}
+.linkbox{background:var(--krem);border:1.5px dashed #C6A15B;border-radius:12px;padding:12px;font-size:13px;word-break:break-all;margin-bottom:10px}
+.btn{width:100%;background:#25D366;color:#fff;border:none;padding:15px;border-radius:100px;font-weight:500;font-size:15px;cursor:pointer;margin-bottom:8px;box-shadow:0 5px 0 #1a9c4a;font-family:inherit}
+.btn:active{transform:scale(.97);box-shadow:0 2px 0 #1a9c4a}
+.btn2{width:100%;background:#fff;color:var(--coklat);border:1.5px solid var(--emas);padding:12px;border-radius:100px;font-weight:500;font-size:13px;cursor:pointer;margin-bottom:8px;font-family:inherit}
+.btn-dark{width:100%;background:var(--terra);color:#fff;border:1px solid var(--emas);padding:14px;border-radius:100px;font-weight:500;font-size:14px;cursor:pointer;margin-bottom:8px;font-family:inherit}
+.tab{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tab button{flex:1;white-space:nowrap;border:1.5px solid var(--emas);background:#fff;color:var(--coklat);border-radius:100px;padding:9px 10px;font-weight:500;font-size:12px;cursor:pointer;font-family:inherit}
+.tab button.active{background:var(--terra);color:#fff;border-color:var(--terra)}
+.preview{background:var(--krem);border-radius:14px;padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;margin-bottom:12px;border:1.5px solid #C6A15B88}
+.guest{display:flex;gap:8px;align-items:center;background:#FFFDF8;border:1.5px solid #C6A15B77;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.guest.done{opacity:.55}
+.guest.done b{text-decoration:line-through}
+.guest input{width:20px;height:20px;accent-color:var(--terra);margin:0}
+.guest b{flex:1;text-align:left;line-height:1.3;font-weight:500}
+.guest button{background:none;border:none;font-size:16px;cursor:pointer;padding:4px}
+.tip{font-size:13px;line-height:1.7}
+.tip b{color:var(--terra)}
+.tip .ex{color:var(--terra);font-weight:500}
+.hint{font-size:11px;margin:-8px 0 10px;opacity:.85}
+.progress{height:10px;background:#F1E2D2;border-radius:100px;overflow:hidden;margin:8px 0 12px;border:1.5px solid #C6A15B88}
+.progress div{height:100%;background:#25D366;transition:width .4s}
+.bulk-box{position:sticky;top:10px;z-index:5;background:var(--coklat2);color:#fff;border:1px solid var(--emas);border-radius:16px;padding:14px;margin-bottom:14px;display:none;box-shadow:0 14px 34px #3E2A2040}
+.bulk-box b{font-size:15px}
+.bulk-box p{font-size:12px;margin:4px 0 10px;opacity:.9}
+.bulk-box .btn{margin-bottom:0}
+footer{text-align:center;font-size:13px;margin-top:30px}
 footer div{width:50px;height:1px;background:var(--emas);margin:0 auto 16px}
 </style>
 </head>
 <body>
 
-<h1>Sender Kit</h1>
-<p class="sub">Arga & Laras</p>
+<h1>Arga & Laras</h1>
+<p class="sub">✦ SENDER KIT ✦<br>MINGGU, 12 DESEMBER 2027<br>GEDUNG SERBAGUNA, JAKARTA</p>
 
-<div class="kartu">
-  <label>Link undangan</label>
-  <input id="baseUrl" placeholder="https://undangan-template-4-beach-sunset.vercel.app/">
-  <small>Otomatis keisi dari alamat halaman ini.</small>
+<div class="bulk-box" id="bulkBar">
+<b id="bulkTitle">Kirim ke Tamu 1 dari 10</b>
+<p id="bulkName">Kak Rani • 0812xxxx</p>
+<button class="btn" onclick="sendBulkNext()">💚 Buka WA Tamu Ini & Tandai Terkirim</button>
+<button class="btn2" style="margin-top:8px;margin-bottom:0" onclick="cancelBulk()">✖️ Berhenti Kirim Massal</button>
+</div>
 
-  <label>Isi pesan WhatsApp</label>
-  <textarea id="pesan" rows="11">Assalamu'alaikum Warahmatullahi Wabarakatuh
+<div class="card">
+<h3>📋 1. Tempel Daftar Tamu Sekaligus</h3>
+<p class="tip" style="margin-bottom:8px">Tempel dari Excel / WA / Notes! Format per baris:<br><b>Nama - Nomor WA</b><br>Contoh:<br><span class="ex">Kak Rani - 081234567890</span><br><span class="ex">Bu Dita - 081298765432</span></p>
+<label>DAFTAR TAMU (SATU TAMU PER BARIS)</label>
+<textarea id="bulkInput" rows="6" placeholder="Kak Rani - 081234567890&#10;Bu Dita - 081298765432&#10;Fajar - 082112345678"></textarea>
+<button class="btn-dark" onclick="addBulk()">➕ Tambah Semua Tamu ke Daftar</button>
+<p class="tip">Atau tambah satu-satu di bawah kalo cuma 1 tamu.</p>
+</div>
 
-Kepada Yth.
-Bapak/Ibu/Saudara/i *{nama}*
-Di tempat
+<div class="card">
+<h3>🔗 2. Tambah 1 Tamu</h3>
+<label>LINK UTAMA UNDANGAN</label>
+<input id="baseLink" value="https://undangan-template-4-beach-sunset.vercel.app/">
+<label>NAMA TAMU</label>
+<input id="guestName" placeholder="Contoh: Kak Rani" oninput="genLink()">
+<label>NOMOR WA TAMU</label>
+<input id="guestPhone" placeholder="Contoh: 081234567890" inputmode="numeric" oninput="genLink()">
+<p class="hint">Boleh 08... atau 62... otomatis dibenerin.</p>
+<label>LINK JADI:</label>
+<div class="linkbox" id="finalLink">Isi nama tamu dulu ya...</div>
+<button class="btn-dark" onclick="copyLink()">📋 Salin Link</button>
+<button class="btn2" onclick="addGuest()">➕ Tambah 1 Tamu</button>
+</div>
 
-Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:
+<div class="card">
+<h3>💬 3. Kata-kata Undangan</h3>
+<div class="tab">
+<button class="active" onclick="setTpl('santai',this)">😎 Santai</button>
+<button onclick="setTpl('formal',this)">🙏 Formal</button>
+<button onclick="setTpl('keluarga',this)">👨‍👩‍👧 Keluarga</button>
+<button onclick="setTpl('temen',this)">🔥 Temen</button>
+</div>
+<div class="preview" id="previewMsg"></div>
+<button class="btn" onclick="openWA()">💚 Kirim ke WA Tamu di Atas</button>
+<button class="btn2" onclick="copyMsg()">📋 Salin Pesan Aja</button>
+</div>
 
-*Arga & Laras*
+<div class="card">
+<h3>✅ 4. Daftar Tamu & Kirim Massal</h3>
+<p class="tip"><span id="sentCount">0</span> terkirim dari <span id="totalCount">0</span> tamu</p>
+<div class="progress"><div id="progressBar" style="width:0%"></div></div>
+<button class="btn" onclick="startBulk()">🚀 Kirim ke Semua Tamu (Satu per Satu)</button>
+<button class="btn2" onclick="copyAllLinks()">📋 Salin Semua Link Tamu</button>
+<div id="guestList" style="margin-top:12px"></div>
+<button class="btn2" onclick="clearDone()">🧹 Hapus yang udah terkirim</button>
+<button class="btn2" onclick="clearAll()">🗑️ Hapus Semua Daftar</button>
+</div>
+
+<div class="card">
+<h3>📌 5. Caption Buat Story / IG</h3>
+<div class="preview">🌅 SEE YOU AT SUNSET!
+
+Arga & Laras
 Minggu, 12 Desember 2027
+Gedung Serbaguna, Jakarta
 
-Undangan lengkapnya dapat dibuka melalui link berikut:
-{link}
+Undangan lengkap nya di bio ya!
+See you there! 🥹✨
 
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
-
-Wassalamu'alaikum Warahmatullahi Wabarakatuh
-Kami yang berbahagia,
-Arga & Laras</textarea>
-  <small><b>{nama}</b> dan <b>{link}</b> keganti otomatis per tamu.</small>
-
-  <label>Daftar tamu</label>
-  <textarea id="daftar" rows="8" placeholder="Budi Santoso|081234567890
-Siti Rahma|081234567891
-Keluarga Besar Ahmad|081234567892"></textarea>
-  <small>Buat kirim beruntun, tamunya <b>wajib ada nomor WA</b>: Nama|08xxxxxxxxxx, satu baris satu tamu.</small>
-
-  <button class="btn" onclick="buat()">1. Buat Link Undangan</button>
-  <button class="btn wa" onclick="mulaiBeruntun()">2. 🚀 Mulai Kirim Beruntun</button>
-  <button class="btn abu" onclick="salinNomor()">📋 Copy Semua Nomor (buat Broadcast WA)</button>
-  <button class="btn abu" onclick="unduh()">⬇ Download Semua Link (.txt)</button>
+#ArgaLarasWedding #12Desember2027</div>
+<button class="btn2" onclick="copyText(this.parentElement.querySelector('.preview').innerText,'Caption')">📋 Salin Caption</button>
 </div>
-
-<div class="hasil-head">
-  <h2>Daftar Kirim</h2>
-  <span id="jumlah">0 tamu</span>
-</div>
-<div id="hasil"><div class="kosong">Belum ada tamu.<br>Isi daftar di atas, klik Buat Link, terus Mulai Kirim Beruntun.</div></div>
 
 <footer>
-  <div></div>
-  Undangan Website by undangandigital.id
+<div></div>
+Undangan Website by undangandigital.id
 </footer>
 
-<div id="barKirim">
-  <div class="info"><span id="infoNama">Siap kirim</span><span id="infoHitung">0/0</span></div>
-  <div id="progres"><div id="progresIsi"></div></div>
-  <div class="tombol">
-    <button id="btnLanjut" onclick="kirimBerikutnya()">💬 Kirim ke Tamu Berikutnya</button>
-    <button id="btnStop" onclick="stopBeruntun()">Stop</button>
-  </div>
-</div>
-
 <script>
-let dataTamu = [];
-let antrian = [];
-let posisi = 0;
-
-document.getElementById('baseUrl').value =
-  location.href.replace(/sender\.html.*$/, '');
-
-function rapikanNomor(nomor){
-  let n = (nomor || '').replace(/[^0-9]/g,'');
-  if(n.startsWith('0')) n = '62' + n.slice(1);
-  return n;
+let curTpl='santai';
+let guests=JSON.parse(localStorage.getItem('arga_laras_guests')||'[]');
+let bulkIndex=-1;
+function cleanPhone(p){
+  p=(p||'').replace(/[^0-9]/g,'');
+  if(p.startsWith('0')) p='62'+p.slice(1);
+  if(p.startsWith('62')) return p;
+  if(p) return '62'+p;
+  return '';
 }
-
-function buat(){
-  const base = document.getElementById('baseUrl').value.trim();
-  const template = document.getElementById('pesan').value;
-  const baris = document.getElementById('daftar').value
-    .split('\n').map(s=>s.trim()).filter(Boolean);
-  if(!base){ alert('Isi link undangannya dulu cuy'); return false; }
-  if(!baris.length){ alert('Isi daftar tamunya dulu cuy'); return false; }
-
-  const pemisah = base.includes('?') ? '&' : '?';
-  dataTamu = baris.map(b=>{
-    const [namaRaw, nomorRaw] = b.split('|');
-    const nama = namaRaw.trim();
-    const nomor = rapikanNomor(nomorRaw);
-    const link = base + pemisah + 'to=' + encodeURIComponent(nama);
-    const pesan = template.replaceAll('{nama}', nama).replaceAll('{link}', link);
-    return {nama, nomor, link, pesan, terkirim:false};
-  });
-
-  document.getElementById('jumlah').textContent = dataTamu.length + ' tamu';
-  const hasil = document.getElementById('hasil');
-  hasil.innerHTML = '';
-
-  dataTamu.forEach((t,i)=>{
-    const kotak = document.createElement('div');
-    kotak.className = 'tamu';
-    kotak.id = 'tamu-' + i;
-    kotak.innerHTML =
-      '<h3></h3><div class="link"></div><div class="aksi">' +
-      (t.nomor ? '<a class="wa" target="_blank">💬 Kirim via WhatsApp</a>' : '') +
-      '<button data-aksi="pesan">📋 Copy Pesan</button>' +
-      '<button data-aksi="link">🔗 Copy Link</button>' +
-      '<button data-aksi="buka">👀 Lihat Undangan</button>' +
-      '<button data-aksi="tandai">✓ Tandai Terkirim</button>' +
-      '</div>';
-    kotak.querySelector('h3').textContent = (i+1) + '. ' + t.nama + (t.nomor ? '' : ' (tanpa nomor)');
-    kotak.querySelector('.link').textContent = t.link;
-    const wa = kotak.querySelector('.wa');
-    if(wa){
-      wa.href = 'https://wa.me/' + t.nomor + '?text=' + encodeURIComponent(t.pesan);
-      wa.onclick = ()=> tandai(i, true);
-    }
-    kotak.querySelectorAll('button').forEach(btn=>{
-      btn.onclick = ()=>{
-        const aksi = btn.dataset.aksi;
-        if(aksi === 'pesan') salin(t.pesan, 'Pesan buat ' + t.nama + ' kesalin!');
-        if(aksi === 'link') salin(t.link, 'Link buat ' + t.nama + ' kesalin!');
-        if(aksi === 'buka') window.open(t.link, '_blank');
-        if(aksi === 'tandai') tandai(i, !t.terkirim);
-      };
-    });
-    hasil.appendChild(kotak);
-  });
-  return true;
+function showPhone(p){
+  if(!p) return 'No WA';
+  if(p.startsWith('62')) return '0'+p.slice(2);
+  return p;
 }
-
-function tandai(i, status){
-  dataTamu[i].terkirim = status;
-  document.getElementById('tamu-' + i).classList.toggle('terkirim', status);
+function getLinkFor(name){
+  let base=document.getElementById('baseLink').value.trim().replace(/\/$/,'')+'/';
+  if(!name) return base;
+  return base+'?to='+encodeURIComponent(name);
 }
-
-/* ===== KIRIM BERUNTUN ===== */
-function mulaiBeruntun(){
-  if(!dataTamu.length && !buat()) return;
-  antrian = dataTamu.map((t,i)=>i).filter(i=>dataTamu[i].nomor && !dataTamu[i].terkirim);
-  if(!antrian.length){ alert('Gak ada tamu bernomor yang belum terkirim cuy'); return; }
-  posisi = 0;
-  document.getElementById('barKirim').style.display = 'block';
-  updateBar();
-  kirimBerikutnya();
+function getLink(){ return getLinkFor(document.getElementById('guestName').value.trim()); }
+function genLink(){
+  document.getElementById('finalLink').innerText=getLink();
+  updatePreview();
 }
+function copyLink(){ navigator.clipboard.writeText(getLink()).then(()=>alert('Link ke-copy! 💚')); }
+function templatesFor(name){
+  let n=name||document.getElementById('guestName').value.trim()||'Kamu';
+  let link=getLinkFor(n);
+  return {
+santai:`Halo ${n}! 🫶✨
 
-function updateBar(){
-  const total = antrian.length;
-  document.getElementById('infoHitung').textContent = Math.min(posisi,total) + '/' + total;
-  document.getElementById('progresIsi').style.width = (total ? posisi/total*100 : 0) + '%';
-  if(posisi < total){
-    const t = dataTamu[antrian[posisi]];
-    document.getElementById('infoNama').textContent = 'Berikutnya: ' + t.nama;
-    document.getElementById('btnLanjut').textContent = '💬 Kirim ke ' + t.nama;
-  }else{
-    document.getElementById('infoNama').textContent = '🎉 Semua terkirim!';
-    document.getElementById('btnLanjut').textContent = 'Selesai, Tutup';
+Apa kabar? Semoga sehat selalu ya!
+
+Aku mau kabarin kabar bahagia nih, aku Arga & Laras insyaAllah mau menikah 🥹
+
+Mohon doa restu nya ya, dan kalo berkenan kami tunggu kehadiran ${n} di hari bahagia kami:
+
+💒 Minggu, 12 Desember 2027
+🕘 Akad: 08.00 WIB - Selesai
+🎉 Resepsi: 11.00 - 13.00 WIB
+📍 Gedung Serbaguna, Jakarta
+
+Undangan lengkap nya bisa dibuka di sini ya:
+${link}
+
+Makasih banyak ${n}, ditunggu ya! 🙏✨
+- Arga & Laras -`,
+formal:`Assalamualaikum Warahmatullahi Wabarakatuh
+
+Yth. Bapak / Ibu / Saudara/i
+${n}
+
+Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak / Ibu / Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:
+
+Laras Ayuningtyas, S.Psi.
+& Arga Nararya, S.Kom.
+
+Yang insyaAllah akan dilaksanakan pada:
+📅 Minggu, 12 Desember 2027
+🕘 Akad Nikah: 08.00 WIB - Selesai
+🎉 Resepsi: 11.00 - 13.00 WIB
+📍 Gedung Serbaguna, Jakarta
+
+Undangan lengkap dapat dilihat melalui:
+${link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
+
+Atas kehadiran serta doa nya, kami ucapkan terima kasih.
+
+Wassalamualaikum Warahmatullahi Wabarakatuh
+
+Hormat kami,
+Arga & Laras`,
+keluarga:`Halo ${n}! 👨‍👩‍👧✨
+
+Keluarga kita mau nambah anggota baru nih!
+
+Dengan bahagia kami mengabarkan, Arga & Laras insyaAllah akan menikah dan kami ingin ${n} jadi bagian dari hari bahagia ini 🥹
+
+📅 Minggu, 12 Desember 2027
+🕘 Akad: 08.00 WIB - Selesai
+🎉 Resepsi: 11.00 - 13.00 WIB
+📍 Gedung Serbaguna, Jakarta
+
+Undangan lengkap nya di sini ya:
+${link}
+
+Pokoknya wajib dateng ya ${n}, kita kumpul bareng! Ditunggu kehadiran nya 🙏✨
+
+- Keluarga Arga & Laras -`,
+temen:`WOYYY ${n}!! 🔥😭✨
+
+FINALLY! GUE NIKAH WOY!
+
+Arga & Laras
+📅 Minggu, 12 Desember 2027
+📍 Gedung Serbaguna, Jakarta
+
+Undangan nya nih, buka ya!
+${link}
+
+LO WAJIB DATENG! Gak ada alasan sibuk, gak ada alasan mager! 😤
+
+Ditunggu ya, jangan sampe gak dateng, awas aja! 🥳
+- Arga & Laras -`
   }
 }
-
-function kirimBerikutnya(){
-  if(posisi >= antrian.length){ stopBeruntun(); return; }
-  const i = antrian[posisi];
-  const t = dataTamu[i];
-  document.querySelectorAll('.tamu').forEach(el=>el.classList.remove('aktif'));
-  const kotak = document.getElementById('tamu-' + i);
-  kotak.classList.add('aktif');
-  kotak.scrollIntoView({behavior:'smooth', block:'center'});
-  tandai(i, true);
-  posisi++;
-  updateBar();
-  window.open('https://wa.me/' + t.nomor + '?text=' + encodeURIComponent(t.pesan), '_blank');
+function setTpl(t,btn){
+  curTpl=t;
+  document.querySelectorAll('.tab button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updatePreview();
 }
-
-function stopBeruntun(){
-  document.getElementById('barKirim').style.display = 'none';
-  document.querySelectorAll('.tamu').forEach(el=>el.classList.remove('aktif'));
+function updatePreview(){
+  document.getElementById('previewMsg').innerText=templatesFor()[curTpl];
 }
-
-function salinNomor(){
-  if(!dataTamu.length && !buat()) return;
-  const nomor = dataTamu.filter(t=>t.nomor).map(t=>t.nomor).join('\n');
-  if(!nomor){ alert('Belum ada nomor tamu cuy'); return; }
-  salin(nomor, 'Semua nomor kesalin! Tinggal paste buat bikin Broadcast List di WA.');
+function copyMsg(){ navigator.clipboard.writeText(templatesFor()[curTpl]).then(()=>alert('Pesan ke-copy! 💚')); }
+function copyText(txt,label){ navigator.clipboard.writeText(txt).then(()=>alert(label+' ke-copy! 💚')); }
+function openWAFor(g){
+  let msg=encodeURIComponent(templatesFor(g.name)[curTpl]);
+  let phone=cleanPhone(g.phone||document.getElementById('guestPhone').value);
+  if(phone) window.open('https://wa.me/'+phone+'?text='+msg,'_blank');
+  else window.open('https://wa.me/?text='+msg,'_blank');
 }
-
-function salin(teks, info){
-  navigator.clipboard.writeText(teks).then(()=>alert(info));
+function openWA(){
+  let name=document.getElementById('guestName').value.trim();
+  let phone=document.getElementById('guestPhone').value;
+  openWAFor({name:name,phone:phone});
+  if(name){
+    let f=guests.find(g=>g.name.toLowerCase()===name.toLowerCase());
+    if(!f) guests.push({name:name,phone:cleanPhone(phone),done:true});
+    else f.done=true;
+    saveGuests();
+  }
 }
-
-function unduh(){
-  if(!dataTamu.length && !buat()) return;
-  const isi = dataTamu.map((t,i)=>
-    (i+1) + '. ' + t.nama + (t.nomor ? ' (' + t.nomor + ')' : '') + '\n' + t.link
-  ).join('\n\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([isi], {type:'text/plain'}));
-  a.download = 'link-undangan-arga-laras.txt';
-  a.click();
-  URL.revokeObjectURL(a.href);
+function addBulk(){
+  let txt=document.getElementById('bulkInput').value.trim();
+  if(!txt){alert('Tempel daftar tamu dulu cuy!');return}
+  let lines=txt.split('\n');
+  let added=0, skipped=0;
+  lines.forEach(line=>{
+    line=line.trim();
+    if(!line) return;
+    let parts=line.split(/[-,;|]/);
+    let name='', phone='';
+    if(parts.length>=2){
+      name=parts[0].trim();
+      phone=cleanPhone(parts.slice(1).join(' '));
+    } else {
+      let m=line.match(/^(.*?)\s+(\+?62|0\d[\d\s\-]*)$/);
+      if(m){ name=m[1].trim(); phone=cleanPhone(m[2]); }
+      else { name=line; phone=''; }
+    }
+    if(!name) return;
+    if(guests.find(g=>g.name.toLowerCase()===name.toLowerCase())){ skipped++; return; }
+    guests.push({name:name,phone:phone,done:false});
+    added++;
+  });
+  saveGuests();
+  document.getElementById('bulkInput').value='';
+  alert(added+' tamu berhasil ditambah! 💚'+(skipped?'\n'+skipped+' udah ada, di skip ya.':''));
+  document.getElementById('guestList').scrollIntoView({behavior:'smooth'});
 }
+function addGuest(){
+  let n=document.getElementById('guestName').value.trim();
+  let ph=cleanPhone(document.getElementById('guestPhone').value);
+  if(!n){alert('Isi nama tamu dulu!');return}
+  if(guests.find(g=>g.name.toLowerCase()===n.toLowerCase())){alert('Udah ada di daftar!');return}
+  guests.push({name:n,phone:ph,done:false});
+  saveGuests();
+  document.getElementById('guestName').value='';
+  document.getElementById('guestPhone').value='';
+  genLink();
+}
+function startBulk(){
+  let pending=guests.filter(g=>!g.done);
+  if(!pending.length){alert('Semua tamu udah terkirim! 🎉');return}
+  bulkIndex=guests.findIndex(g=>!g.done);
+  showBulkBar();
+}
+function showBulkBar(){
+  let pending=guests.filter(g=>!g.done);
+  if(!pending.length){
+    cancelBulk();
+    alert('SEMUA TAMU UDAH TERKIRIM! 🎉✨\nMantap cuy, beres!');
+    return;
+  }
+  let total=guests.length;
+  let sent=guests.filter(g=>g.done).length;
+  let g=guests[bulkIndex];
+  document.getElementById('bulkBar').style.display='block';
+  document.getElementById('bulkTitle').innerText='Kirim ke Tamu '+(sent+1)+' dari '+total;
+  document.getElementById('bulkName').innerText=g.name+' • '+(g.phone?showPhone(g.phone):'No WA - pilih kontak manual');
+  document.getElementById('bulkBar').scrollIntoView({behavior:'smooth'});
+}
+function sendBulkNext(){
+  let g=guests[bulkIndex];
+  if(!g) return;
+  openWAFor(g);
+  g.done=true;
+  saveGuests();
+  let next=guests.findIndex((x,i)=>!x.done && i>bulkIndex);
+  if(next===-1) next=guests.findIndex(x=>!x.done);
+  if(next===-1){
+    setTimeout(()=>{cancelBulk(); alert('SEMUA TAMU UDAH TERKIRIM! 🎉✨');},800);
+    return;
+  }
+  bulkIndex=next;
+  showBulkBar();
+}
+function cancelBulk(){ bulkIndex=-1; document.getElementById('bulkBar').style.display='none'; }
+function renderGuests(){
+  let list=document.getElementById('guestList');
+  let total=guests.length;
+  let sent=guests.filter(g=>g.done).length;
+  document.getElementById('totalCount').innerText=total;
+  document.getElementById('sentCount').innerText=sent;
+  document.getElementById('progressBar').style.width=(total?Math.round(sent/total*100):0)+'%';
+  if(!total){list.innerHTML='<p class="tip">Belum ada tamu. Tempel daftar tamu di atas ya!</p>';return}
+  list.innerHTML='';
+  guests.forEach((g,i)=>{
+    let d=document.createElement('div');
+    d.className='guest'+(g.done?' done':'');
+    d.innerHTML=`<input type="checkbox" ${g.done?'checked':''} onchange="toggleGuest(${i})"><b>${g.name}<br><span style="font-size:11px;opacity:.9;color:#B96A44">${g.phone?showPhone(g.phone):'No WA'}</span></b><button onclick="sendOne(${i})" title="Kirim WA">💚</button><button onclick="copyGuestLink(${i})">📋</button><button onclick="delGuest(${i})">🗑️</button>`;
+    list.appendChild(d);
+  });
+}
+function toggleGuest(i){guests[i].done=!guests[i].done;saveGuests()}
+function delGuest(i){guests.splice(i,1);saveGuests()}
+function copyGuestLink(i){
+  let link=getLinkFor(guests[i].name);
+  navigator.clipboard.writeText(link).then(()=>alert('Link '+guests[i].name+' ke-copy!'));
+}
+function copyAllLinks(){
+  if(!guests.length){alert('Belum ada tamu!');return}
+  let txt=guests.map(g=>g.name+' - '+getLinkFor(g.name)).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>alert('Semua link ke-copy! 💚'));
+}
+function sendOne(i){
+  bulkIndex=i;
+  openWAFor(guests[i]);
+  guests[i].done=true;
+  saveGuests();
+}
+function clearDone(){guests=guests.filter(g=>!g.done);saveGuests()}
+function clearAll(){if(confirm('Hapus semua daftar tamu?')){guests=[];saveGuests();cancelBulk();}}
+function saveGuests(){localStorage.setItem('arga_laras_guests',JSON.stringify(guests));renderGuests()}
+genLink();renderGuests();
 </script>
 </body>
 </html>
