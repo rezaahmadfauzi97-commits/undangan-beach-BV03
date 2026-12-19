@@ -9,13 +9,13 @@
 <meta property="og:url" content="https://undangan-template-4-beach-sunset.vercel.app/">
 <meta property="og:title" content="The Wedding Of Arga & Laras">
 <meta property="og:description" content="Minggu, 12 Desember 2027 - Gedung Serbaguna, Jakarta. Klik untuk membuka undangan.">
-<meta property="og:image" content="https://undangan-template-4-beach-sunset.vercel.app/cover.jpg">
+<meta property="og:image" content="https://undangan-template-4-beach-sunset.vercel.app/couple-pantai.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Wedding Of Arga & Laras">
 <meta name="twitter:description" content="Minggu, 12 Desember 2027 - Gedung Serbaguna, Jakarta">
-<meta name="twitter:image" content="https://undangan-template-4-beach-sunset.vercel.app/cover.jpg">
+<meta name="twitter:image" content="https://undangan-template-4-beach-sunset.vercel.app/couple-pantai.jpg">
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -44,6 +44,7 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .cover.buka{transform:translateX(-50%) translateY(-100%);opacity:.3;pointer-events:none}
 .cover-isi{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:42px 26px 40px;text-shadow:0 2px 20px rgba(0,0,0,.85)}
 .cover .monogram{position:absolute;top:34px;right:24px;width:58px;height:58px;border:1px solid var(--emas);border-radius:100px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond';font-size:18px;background:rgba(62,42,32,.3);backdrop-filter:blur(4px)}
+.cover-foto{width:112px;height:142px;object-fit:cover;object-position:center top;border-radius:999px 999px 16px 16px;border:1px solid var(--emas);padding:5px;background:#fff;box-shadow:0 18px 38px rgba(0,0,0,.45);margin-bottom:20px;display:block}
 .cover .script{font-size:62px;line-height:1.05;margin:10px 0}
 .cover .tgl{border-left:2px solid var(--emas);padding-left:14px;letter-spacing:3px;font-size:12px;line-height:1.9}
 .cover .tamu{margin-top:28px;font-size:12px;line-height:1.65}
@@ -51,7 +52,7 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .cover .btn{width:100%;padding:15px;background:rgba(185,106,68,.92)}
 @keyframes naik{0%{opacity:0;transform:translateY(52px)}100%{opacity:1;transform:none}}
 .cover-isi>*{animation:naik 5.2s cubic-bezier(.16,1,.3,1) both}
-.cover-isi>*:nth-child(2){animation-delay:.6s}.cover-isi>*:nth-child(3){animation-delay:1.8s}.cover-isi>*:nth-child(4){animation-delay:3s}.cover-isi>*:nth-child(5){animation-delay:3.6s}
+.cover-isi>*:nth-child(2){animation-delay:.4s}.cover-isi>*:nth-child(3){animation-delay:1.2s}.cover-isi>*:nth-child(4){animation-delay:2s}.cover-isi>*:nth-child(5){animation-delay:2.8s}.cover-isi>*:nth-child(6){animation-delay:3.4s}
 .muncul{opacity:0;filter:blur(12px);transform:translateY(52px);transition:all 5.2s cubic-bezier(.16,1,.3,1)}
 .muncul.kiri{transform:translateX(-52px)}.muncul.kanan{transform:translateX(52px)}.muncul.zoom{transform:scale(.93)}
 .muncul.lihat{opacity:1;filter:blur(0);transform:none}
@@ -59,7 +60,7 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .gerbang{border:1px solid var(--emas);border-radius:999px 999px 24px 24px;background:#ffffffb8;backdrop-filter:blur(10px);padding:64px 26px 42px;box-shadow:0 18px 40px #5C3D2E26}
 .gerbang h1{font-size:52px;line-height:1.05;margin:12px 0}
 .pasangan{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:8px;margin-top:34px}
-.orang img{width:100%;height:230px;object-fit:cover;border-radius:999px 999px 16px 16px;border:1px solid var(--emas);padding:5px;background:#fff}
+.orang img{width:100%;height:230px;object-fit:cover;object-position:center top;border-radius:999px 999px 16px 16px;border:1px solid var(--emas);padding:5px;background:#fff}
 .orang h3{font-size:27px;margin-top:14px;line-height:1.1}
 .orang p{font-size:12.5px;line-height:1.65;margin-top:7px}
 .orang .ig{display:inline-block;margin-top:10px;background:var(--terra);color:#fff;font-size:10px;padding:6px 12px;border-radius:99px;text-decoration:none}
@@ -87,18 +88,18 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .polaroid:nth-child(odd).lihat{transform:rotate(-3deg)}
 .polaroid:nth-child(even).lihat{transform:rotate(3deg)}
 .polaroid::before{content:'';position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);width:96px;height:26px;background:rgba(198,161,91,.45);border-left:1px dashed #ffffff90;border-right:1px dashed #ffffff90;z-index:2}
-.polaroid img{width:100%;height:280px;object-fit:cover;display:block}
+.polaroid img{width:100%;height:280px;object-fit:cover;object-position:center top;display:block}
 .polaroid .year{display:block;margin-top:16px;font-size:10px;letter-spacing:3px;color:var(--terra);font-weight:500}
 .polaroid h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:38px;margin:4px 0 6px;line-height:1.1}
 .polaroid p{font-size:13.5px;line-height:1.7;padding:0 8px}
 .galeri{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:104px;gap:9px;margin-top:26px}
-.galeri img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;cursor:pointer}
-.galeri img:nth-child(1){grid-column:span 4;grid-row:span 2}
-.galeri img:nth-child(2){grid-column:span 2;grid-row:span 2}
-.galeri img:nth-child(3){grid-column:span 2}
-.galeri img:nth-child(4){grid-column:span 2}
-.galeri img:nth-child(5){grid-column:span 2;grid-row:span 2}
-.galeri img:nth-child(6){grid-column:span 2;grid-row:span 2}
+.galeri img,.galeri video{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;cursor:pointer;background:#000}
+.galeri>*:nth-child(1){grid-column:span 4;grid-row:span 2}
+.galeri>*:nth-child(2){grid-column:span 2;grid-row:span 2}
+.galeri>*:nth-child(3){grid-column:span 2}
+.galeri>*:nth-child(4){grid-column:span 2}
+.galeri>*:nth-child(5){grid-column:span 2;grid-row:span 2}
+.galeri>*:nth-child(6){grid-column:span 2;grid-row:span 2}
 #lightbox{display:none;position:fixed;inset:0;background:#000000e8;z-index:200;align-items:center;justify-content:center;padding:20px}
 #lightbox img{max-width:100%;max-height:90svh;border-radius:14px}
 input,select,textarea{width:100%;padding:15px;margin:7px 0;border:1px solid #5C3D2E4d;border-radius:15px;font-family:'Jost';font-size:15px;background:#ffffffd9;color:var(--coklat);outline:none}
@@ -126,11 +127,11 @@ footer{padding:24px 24px 40px;font-size:13px}
 </style>
 </head>
 <body class="terkunci">
-
 <div class="cover" id="cover">
   <video autoplay muted loop playsinline src="video-pantai.mp4"></video>
   <div class="cover-isi">
     <div class="monogram">A & L</div>
+    <img class="cover-foto" src="couple-pantai.jpg" alt="Arga & Laras">
     <p class="kecil">The Wedding Of</p>
     <div class="script">Arga & Laras</div>
     <div class="tgl">MINGGU<br>12 . 12 . 2027</div>
@@ -139,228 +140,90 @@ footer{padding:24px 24px 40px;font-size:13px}
     </div>
   </div>
 </div>
-
 <div class="main-bg"><video autoplay muted loop playsinline src="video-pantai.mp4"></video></div>
 <audio id="musik" loop src="musik.mp3"></audio>
 <button id="musikBtn" onclick="toggleMusik()">♪</button>
-
 <div class="main-wrap">
-
 <section class="muncul zoom" style="min-height:100svh;display:flex;align-items:center">
   <div class="gerbang" style="width:100%">
-    <p class="kecil">The Wedding Of</p>
-    <h1>Arga & Laras</h1>
-    <p>12 . 12 . 2027</p>
+    <p class="kecil">The Wedding Of</p><h1>Arga & Laras</h1><p>12 . 12 . 2027</p>
     <p class="script" style="font-size:40px;margin-top:30px">Assalamu'alaikum</p>
     <p style="margin-top:14px;line-height:1.8">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan kami.</p>
     <p style="margin-top:18px;font-style:italic;line-height:1.8">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."</p>
     <p class="kecil" style="margin-top:12px">QS. Ar-Rum : 21</p>
   </div>
 </section>
-
 <section>
-  <p class="kecil muncul">Mempelai</p>
-  <h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Bride & Groom</h2>
+  <p class="kecil muncul">Mempelai</p><h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Bride & Groom</h2>
   <div class="pasangan">
-    <div class="orang muncul kiri">
-      <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=700">
-      <h3>Laras Ayuningtyas, S.Psi.</h3>
-      <p>Putri dari<br>Bapak Hendra Wijaya<br>& Ibu Ratna Sari</p>
-      <a class="ig" href="https://instagram.com/" target="_blank">@laras.ayuningtyas</a>
-    </div>
+    <div class="orang muncul kiri"><img src="bride-pantai.jpg" alt="Laras"><h3>Laras Ayuningtyas, S.Psi.</h3><p>Putri dari<br>Bapak Hendra Wijaya<br>& Ibu Ratna Sari</p><a class="ig" href="https://instagram.com/" target="_blank">@laras.ayuningtyas</a></div>
     <div class="tengah-dan script">&</div>
-    <div class="orang muncul kanan">
-      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700">
-      <h3>Arga Nararya, S.Kom.</h3>
-      <p>Putra dari<br>Bapak Dedi Supriadi<br>& Ibu Maya Kusuma</p>
-      <a class="ig" href="https://instagram.com/" target="_blank">@arga.nararya</a>
-    </div>
+    <div class="orang muncul kanan"><img src="groom-pantai.jpg" alt="Arga"><h3>Arga Nararya, S.Kom.</h3><p>Putra dari<br>Bapak Dedi Supriadi<br>& Ibu Maya Kusuma</p><a class="ig" href="https://instagram.com/" target="_blank">@arga.nararya</a></div>
   </div>
 </section>
-
 <section>
-  <p class="kecil muncul">Save The Date</p>
-  <h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Waktu & Tempat</h2>
-  <div class="hitung muncul jeda2">
-    <div><b id="hari">00</b><span>HARI</span></div>
-    <div><b id="jam">00</b><span>JAM</span></div>
-    <div><b id="menit">00</b><span>MENIT</span></div>
-    <div><b id="detik">00</b><span>DETIK</span></div>
-  </div>
-  <div class="tiket">
-    <div class="tiket-tgl"><b>12</b><span>DES 2027</span></div>
-    <div class="tiket-isi">
-      <p class="kecil">Akad Nikah</p><h2>Minggu Pagi</h2>
-      <p>08.00 WIB - Selesai<br><b>Gedung Serbaguna</b><br>Jl. Contoh No. 12, Jakarta</p>
-      <a class="btn" href="https://maps.google.com/?q=Jakarta" target="_blank">📍 Lihat Maps</a>
-    </div>
-  </div>
-  <div class="tiket kanan">
-    <div class="tiket-tgl"><b>12</b><span>DES 2027</span></div>
-    <div class="tiket-isi">
-      <p class="kecil">Resepsi</p><h2>Minggu Siang</h2>
-      <p>11.00 - 13.00 WIB<br><b>Gedung Serbaguna</b><br>Jl. Contoh No. 12, Jakarta</p>
-      <a class="btn putih" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Arga+%26+Laras&dates=20271212T040000Z/20271212T060000Z" target="_blank">📅 Simpan Tanggal</a>
-    </div>
-  </div>
+  <p class="kecil muncul">Save The Date</p><h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Waktu & Tempat</h2>
+  <div class="hitung muncul jeda2"><div><b id="hari">00</b><span>HARI</span></div><div><b id="jam">00</b><span>JAM</span></div><div><b id="menit">00</b><span>MENIT</span></div><div><b id="detik">00</b><span>DETIK</span></div></div>
+  <div class="tiket"><div class="tiket-tgl"><b>12</b><span>DES 2027</span></div><div class="tiket-isi"><p class="kecil">Akad Nikah</p><h2>Minggu Pagi</h2><p>08.00 WIB - Selesai<br><b>Gedung Serbaguna</b><br>Jl. Contoh No. 12, Jakarta</p><a class="btn" href="https://maps.google.com/?q=Jakarta" target="_blank">📍 Lihat Maps</a></div></div>
+  <div class="tiket kanan"><div class="tiket-tgl"><b>12</b><span>DES 2027</span></div><div class="tiket-isi"><p class="kecil">Resepsi</p><h2>Minggu Siang</h2><p>11.00 - 13.00 WIB<br><b>Gedung Serbaguna</b><br>Jl. Contoh No. 12, Jakarta</p><a class="btn putih" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Arga+%26+Laras&dates=20271212T040000Z/20271212T060000Z" target="_blank">📅 Simpan Tanggal</a></div></div>
 </section>
-
 <section>
-  <p class="kecil muncul">Our Journey</p>
-  <h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Love Story</h2>
+  <p class="kecil muncul">Our Journey</p><h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Love Story</h2>
   <div class="polaroid-wrap">
-    <div class="polaroid">
-      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700">
-      <span class="year">2022 • AWAL BERTEMU</span>
-      <h3>Pertemuan Pertama</h3>
-      <p>Awal cerita kami dimulai dari pertemuan sederhana yang tidak pernah kami duga akan menjadi sejauh ini.</p>
-    </div>
-    <div class="polaroid">
-      <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=700">
-      <span class="year">2024 • MENJALIN KASIH</span>
-      <h3>Tumbuh Bersama</h3>
-      <p>Kami belajar saling memahami, saling menguatkan, dan memutuskan melangkah lebih serius.</p>
-    </div>
-    <div class="polaroid">
-      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700">
-      <span class="year">2025 • LAMARAN</span>
-      <h3>Janji Suci</h3>
-      <p>Di hadapan keluarga tercinta, Arga memohon restu. Dan dengan bahagia, Laras berkata: iya.</p>
-    </div>
-    <div class="polaroid">
-      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700">
-      <span class="year">2027 • PERNIKAHAN</span>
-      <h3>Selamanya Dimulai</h3>
-      <p>Hari bahagia yang kami nantikan tiba. Bukan lagi aku dan kamu, tapi kita, selamanya.</p>
-    </div>
+    <div class="polaroid"><img src="gallery1-pantai.jpg"><span class="year">2022 • AWAL BERTEMU</span><h3>Pertemuan Pertama</h3><p>Awal cerita kami dimulai dari pertemuan sederhana yang tidak pernah kami duga akan menjadi sejauh ini.</p></div>
+    <div class="polaroid"><img src="gallery2-pantai.jpg"><span class="year">2024 • MENJALIN KASIH</span><h3>Tumbuh Bersama</h3><p>Kami belajar saling memahami, saling menguatkan, dan memutuskan melangkah lebih serius.</p></div>
+    <div class="polaroid"><img src="gallery3-pantai.jpg"><span class="year">2025 • LAMARAN</span><h3>Janji Suci</h3><p>Di hadapan keluarga tercinta, Arga memohon restu. Dan dengan bahagia, Laras berkata: iya.</p></div>
+    <div class="polaroid"><img src="gallery4-pantai.jpg"><span class="year">2027 • PERNIKAHAN</span><h3>Selamanya Dimulai</h3><p>Hari bahagia yang kami nantikan tiba. Bukan lagi aku dan kamu, tapi kita, selamanya.</p></div>
   </div>
 </section>
-
-<section class="muncul zoom">
-  <p class="kecil">Our Moments</p>
-  <h2 style="font-size:44px;margin-top:10px">Galeri</h2>
+<section class="muncul zoom"><p class="kecil">Our Moments</p><h2 style="font-size:44px;margin-top:10px">Galeri</h2>
   <div class="galeri">
-    <img onclick="zoomFoto(this)" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700">
-    <img onclick="zoomFoto(this)" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700">
-    <img onclick="zoomFoto(this)" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700">
-    <img onclick="zoomFoto(this)" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700">
-    <img onclick="zoomFoto(this)" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=700">
-    <img onclick="zoomFoto(this)" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700">
+    <video autoplay muted loop playsinline src="gallery6-pantai.mp4"></video>
+    <img onclick="zoomFoto(this)" src="gallery1-pantai.jpg">
+    <img onclick="zoomFoto(this)" src="gallery2-pantai.jpg">
+    <img onclick="zoomFoto(this)" src="gallery3-pantai.jpg">
+    <img onclick="zoomFoto(this)" src="gallery4-pantai.jpg">
+    <img onclick="zoomFoto(this)" src="gallery5-pantai.jpg">
   </div>
 </section>
 <div id="lightbox" onclick="this.style.display='none'"><img id="fotoZoom"></div>
-
-<section class="muncul">
-  <p class="kecil">Konfirmasi Kehadiran</p>
-  <h2 style="font-size:44px;margin:10px 0 18px">RSVP & Ucapan</h2>
-  <input id="rsvpNama" placeholder="Nama kamu">
-  <select id="rsvpHadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
-  <input id="rsvpJumlah" type="number" min="1" max="5" placeholder="Jumlah tamu">
-  <textarea id="rsvpPesan" rows="4" placeholder="Tulis ucapan & doa..."></textarea>
+<section class="muncul"><p class="kecil">Konfirmasi Kehadiran</p><h2 style="font-size:44px;margin:10px 0 18px">RSVP & Ucapan</h2>
+  <input id="rsvpNama" placeholder="Nama kamu"><select id="rsvpHadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
+  <input id="rsvpJumlah" type="number" min="1" max="5" placeholder="Jumlah tamu"><textarea id="rsvpPesan" rows="4" placeholder="Tulis ucapan & doa..."></textarea>
   <button class="btn" onclick="kirimRSVP()">Kirim Ucapan</button>
   <div class="ucapan" id="daftarUcapan"><div><span class="badge">Hadir</span><b>Contoh Tamu</b><p>Selamat ya, lancar sampai hari H!</p></div></div>
 </section>
-
-<section class="muncul kanan">
-  <p class="kecil">Tanda Kasih</p>
-  <h2 style="font-size:44px;margin-top:10px">Wedding Gift</h2>
+<section class="muncul kanan"><p class="kecil">Tanda Kasih</p><h2 style="font-size:44px;margin-top:10px">Wedding Gift</h2>
   <p style="margin-top:12px;line-height:1.7">Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat melalui:</p>
-  <div class="atm">
-    <span class="logo-bank"><span class="logo-bca">BCA</span></span>
-    <div class="chip"></div>
-    <h2>1234 5678 90</h2>
-    <p style="margin-top:8px">a.n. Laras Ayuningtyas</p>
-  </div>
+  <div class="atm"><span class="logo-bank"><span class="logo-bca">BCA</span></span><div class="chip"></div><h2>1234 5678 90</h2><p style="margin-top:8px">a.n. Laras Ayuningtyas</p></div>
   <button class="btn" onclick="salin('1234567890')">Salin No. Rekening</button>
-  <div class="atm">
-    <span class="logo-bank"><span class="logo-dana">D<i>A</i>NA</span></span>
-    <div class="chip"></div>
-    <h2>0812 3456 7890</h2>
-    <p style="margin-top:8px">a.n. Arga Nararya</p>
-  </div>
+  <div class="atm"><span class="logo-bank"><span class="logo-dana">D<i>A</i>NA</span></span><div class="chip"></div><h2>0812 3456 7890</h2><p style="margin-top:8px">a.n. Arga Nararya</p></div>
   <button class="btn putih" onclick="salin('081234567890')">Salin No. DANA</button>
-  <div class="kado-fisik">
-    <div class="ikon">🎁</div><h3>Kirim Kado Fisik</h3>
-    <p><b>Penerima: Laras Ayuningtyas</b></p>
-    <p class="alamat">Jl. Contoh No. 12, RT 01/RW 02<br>Kel. Contoh, Kec. Contoh<br>Jakarta, 12345<br>No. HP: 0812-3456-7890</p>
-    <button class="btn" onclick="salin('Penerima: Laras Ayuningtyas, Jl. Contoh No. 12, RT 01/RW 02, Kel. Contoh, Kec. Contoh, Jakarta 12345, No. HP: 0812-3456-7890')">📋 Salin Alamat</button>
-  </div>
+  <div class="kado-fisik"><div class="ikon">🎁</div><h3>Kirim Kado Fisik</h3><p><b>Penerima: Laras Ayuningtyas</b></p>
+  <p class="alamat">Jl. Contoh No. 12, RT 01/RW 02<br>Kel. Contoh, Kec. Contoh<br>Jakarta, 12345<br>No. HP: 0812-3456-7890</p>
+  <button class="btn" onclick="salin('Penerima: Laras Ayuningtyas, Jl. Contoh No. 12, RT 01/RW 02, Kel. Contoh, Kec. Contoh, Jakarta 12345, No. HP: 0812-3456-7890')">📋 Salin Alamat</button></div>
 </section>
-
-<div class="penutup muncul zoom">
-  <p class="kecil">With Love</p>
-  <p class="script" style="font-size:52px;margin-top:10px">See You at Sunset</p>
-  <h1>Arga & Laras</h1>
+<div class="penutup muncul zoom"><p class="kecil">With Love</p><p class="script" style="font-size:52px;margin-top:10px">See You at Sunset</p><h1>Arga & Laras</h1>
   <p style="line-height:1.9">Seperti ombak yang selalu kembali ke pantai, semoga doa-doa baik dari Bapak/Ibu/Saudara/i selalu menyertai langkah kami.</p>
   <p style="line-height:1.9;margin-top:16px">Terima kasih telah menjadi bagian dari cerita kami. Sampai jumpa di hari bahagia, jangan lupa bawa senyum terbaikmu.</p>
   <p style="margin-top:24px" class="kecil">Wassalamu'alaikum Wr. Wb.</p>
   <p style="margin-top:14px">Salam hangat,<br><b>Arga & Laras beserta Keluarga</b></p>
 </div>
-
-<footer>
-  <div style="width:50px;height:1px;background:var(--emas);margin:0 auto 18px"></div>
-  Undangan Website by undangandigital.id
-</footer>
+<footer><div style="width:50px;height:1px;background:var(--emas);margin:0 auto 18px"></div>Undangan Website by undangandigital.id</footer>
 </div>
-
 <script>
-const tamu = new URLSearchParams(location.search).get('to');
-if(tamu) document.getElementById('namaTamu').textContent = tamu;
-const musik = document.getElementById('musik');
-const musikBtn = document.getElementById('musikBtn');
-function bukaUndangan(){
-  document.getElementById('cover').classList.add('buka');
-  document.body.classList.remove('terkunci');
-  musikBtn.style.display = 'block';
-  musik.play().catch(()=>{});
-  musikBtn.classList.add('muter');
-  window.scrollTo({top:0});
-  setTimeout(mulaiAnimasi, 700);
-}
-function toggleMusik(){
-  if(musik.paused){ musik.play(); musikBtn.classList.add('muter'); }
-  else{ musik.pause(); musikBtn.classList.remove('muter'); }
-}
-const pengamat = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('lihat'); });
-},{threshold:.14});
-let animasiJalan = false;
-function mulaiAnimasi(){
-  if(animasiJalan) return;
-  animasiJalan = true;
-  document.querySelectorAll('.muncul,.tiket,.polaroid').forEach(el=>pengamat.observe(el));
-}
-const tujuan = new Date('2027-12-12T08:00:00+07:00').getTime();
-function hitungMundur(){
-  let sisa = Math.max(0, Math.floor((tujuan - Date.now())/1000));
-  const pad = n => String(n).padStart(2,'0');
-  document.getElementById('hari').textContent = pad(Math.floor(sisa/86400));
-  document.getElementById('jam').textContent = pad(Math.floor(sisa/3600)%24);
-  document.getElementById('menit').textContent = pad(Math.floor(sisa/60)%60);
-  document.getElementById('detik').textContent = pad(sisa%60);
-}
-hitungMundur(); setInterval(hitungMundur,1000);
-function zoomFoto(img){
-  document.getElementById('fotoZoom').src = img.src;
-  document.getElementById('lightbox').style.display = 'flex';
-}
-function kirimRSVP(){
-  const nama = document.getElementById('rsvpNama').value.trim();
-  const hadir = document.getElementById('rsvpHadir').value;
-  const pesan = document.getElementById('rsvpPesan').value.trim();
-  if(!nama || !pesan){ alert('Isi nama dan ucapan dulu ya'); return; }
-  const kotak = document.createElement('div');
-  kotak.innerHTML = '<span class="badge"></span><b></b><p></p>';
-  kotak.querySelector('.badge').textContent = hadir;
-  kotak.querySelector('b').textContent = nama;
-  kotak.querySelector('p').textContent = pesan;
-  document.getElementById('daftarUcapan').prepend(kotak);
-  document.getElementById('rsvpPesan').value = '';
-  alert('Ucapan terkirim, terima kasih!');
-}
-function salin(teks){
-  navigator.clipboard.writeText(teks).then(()=>alert('Berhasil disalin: ' + teks));
-}
+const tamu=new URLSearchParams(location.search).get('to');if(tamu)document.getElementById('namaTamu').textContent=tamu;
+const musik=document.getElementById('musik'),musikBtn=document.getElementById('musikBtn');
+function bukaUndangan(){document.getElementById('cover').classList.add('buka');document.body.classList.remove('terkunci');musikBtn.style.display='block';musik.play().catch(()=>{});musikBtn.classList.add('muter');window.scrollTo({top:0});setTimeout(mulaiAnimasi,700)}
+function toggleMusik(){if(musik.paused){musik.play();musikBtn.classList.add('muter')}else{musik.pause();musikBtn.classList.remove('muter')}}
+const pengamat=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('lihat')})},{threshold:.14});
+let animasiJalan=false;function mulaiAnimasi(){if(animasiJalan)return;animasiJalan=true;document.querySelectorAll('.muncul,.tiket,.polaroid').forEach(el=>pengamat.observe(el))}
+const tujuan=new Date('2027-12-12T08:00:00+07:00').getTime();
+function hitungMundur(){let s=Math.max(0,Math.floor((tujuan-Date.now())/1000));const p=n=>String(n).padStart(2,'0');hari.textContent=p(Math.floor(s/86400));jam.textContent=p(Math.floor(s/3600)%24);menit.textContent=p(Math.floor(s/60)%60);detik.textContent=p(s%60)}
+hitungMundur();setInterval(hitungMundur,1000);
+function zoomFoto(img){fotoZoom.src=img.src;lightbox.style.display='flex'}
+function kirimRSVP(){const n=rsvpNama.value.trim(),h=rsvpHadir.value,p=rsvpPesan.value.trim();if(!n||!p){alert('Isi nama dan ucapan dulu ya');return}const k=document.createElement('div');k.innerHTML='<span class="badge"></span><b></b><p></p>';k.querySelector('.badge').textContent=h;k.querySelector('b').textContent=n;k.querySelector('p').textContent=p;daftarUcapan.prepend(k);rsvpPesan.value='';alert('Ucapan terkirim, terima kasih!')}
+function salin(t){navigator.clipboard.writeText(t).then(()=>alert('Berhasil disalin: '+t))}
 </script>
 </body>
 </html>
