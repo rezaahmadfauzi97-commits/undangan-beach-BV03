@@ -25,8 +25,6 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .main-bg video{width:100%;height:100%;object-fit:cover;display:block}
 .main-bg::after{content:'';position:absolute;inset:0;background:rgba(255,248,238,.8)}
 .main-wrap{position:relative;z-index:1;width:100%;overflow-x:hidden}
-
-/* COVER KIRI BAWAH */
 .cover{height:100svh;width:100%;max-width:430px;position:fixed;inset:0;left:50%;transform:translateX(-50%);z-index:99;color:#fff;overflow:hidden;transition:transform 1.8s cubic-bezier(.22,1,.36,1),opacity 1.8s ease}
 .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cover::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(62,42,32,.62),transparent 72%),linear-gradient(transparent 45%,rgba(62,42,32,.72))}
@@ -41,31 +39,22 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 @keyframes naik{0%{opacity:0;transform:translateY(52px)}100%{opacity:1;transform:none}}
 .cover-isi>*{animation:naik 5.2s cubic-bezier(.16,1,.3,1) both}
 .cover-isi>*:nth-child(2){animation-delay:.6s}.cover-isi>*:nth-child(3){animation-delay:1.8s}.cover-isi>*:nth-child(4){animation-delay:3s}.cover-isi>*:nth-child(5){animation-delay:3.6s}
-
 .muncul{opacity:0;filter:blur(12px);transform:translateY(52px);transition:all 5.2s cubic-bezier(.16,1,.3,1)}
 .muncul.kiri{transform:translateX(-52px)}.muncul.kanan{transform:translateX(52px)}.muncul.zoom{transform:scale(.93)}
 .muncul.lihat{opacity:1;filter:blur(0);transform:none}
 .jeda1{transition-delay:.6s}.jeda2{transition-delay:1.8s}
-
-/* PEMBUKA GERBANG LENGKUNG */
 .gerbang{border:1px solid var(--emas);border-radius:999px 999px 24px 24px;background:#ffffffb8;backdrop-filter:blur(10px);padding:64px 26px 42px;box-shadow:0 18px 40px #5C3D2E26}
 .gerbang h1{font-size:52px;line-height:1.05;margin:12px 0}
-
-/* MEMPELAI BERDAMPINGAN */
 .pasangan{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:8px;margin-top:34px}
 .orang img{width:100%;height:230px;object-fit:cover;border-radius:999px 999px 16px 16px;border:1px solid var(--emas);padding:5px;background:#fff}
 .orang h3{font-size:27px;margin-top:14px;line-height:1.1}
 .orang p{font-size:12.5px;line-height:1.65;margin-top:7px}
 .orang .ig{display:inline-block;margin-top:10px;background:var(--terra);color:#fff;font-size:10px;padding:6px 12px;border-radius:99px;text-decoration:none}
 .tengah-dan{font-size:44px;color:var(--terra);padding-top:92px}
-
-/* COUNTDOWN KOTAK */
 .hitung{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:28px 0 6px}
 .hitung div{background:var(--coklat2);color:#fff;border-radius:16px;padding:16px 4px;border-bottom:3px solid var(--emas)}
 .hitung b{font-family:'Cormorant Garamond';font-size:30px;display:block;line-height:1}
 .hitung span{font-size:9px;letter-spacing:2px;opacity:.85}
-
-/* ACARA MODEL TIKET */
 .tiket{background:#fffdf8;border-radius:20px;margin:22px 0;text-align:left;display:flex;overflow:hidden;box-shadow:0 16px 36px #5C3D2E24;opacity:0;transform:translateX(-52px);filter:blur(8px);transition:all 5.2s cubic-bezier(.16,1,.3,1)}
 .tiket.kanan{transform:translateX(52px);flex-direction:row-reverse;text-align:right}
 .tiket.lihat{opacity:1;transform:none;filter:blur(0)}
@@ -78,22 +67,32 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .tiket-isi p{font-size:14px;line-height:1.7}
 .tiket-isi .btn{padding:10px 20px;font-size:13px}
 
-/* LOVE STORY TIMELINE KIRI */
-.timeline{text-align:left;margin-top:36px;border-left:1px solid var(--emas);padding-left:26px;display:grid;gap:34px}
-.tl-item{position:relative}
-.tl-item::before{content:'';position:absolute;left:-33px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--terra);border:3px solid var(--krem);box-shadow:0 0 0 1px var(--emas)}
-.tl-item img{width:100%;height:210px;object-fit:cover;border-radius:18px;display:block}
-.tl-item .year{display:inline-block;margin-top:14px;font-size:10px;letter-spacing:3px;color:var(--terra);font-weight:500}
-.tl-item h3{font-size:30px;margin:5px 0}
-.tl-item p{font-size:14px;line-height:1.7}
+/* LOVE STORY POLAROID */
+.polaroid-wrap{display:grid;gap:36px;margin-top:38px;padding:0 8px}
+.polaroid{background:#fff;padding:14px 14px 22px;border-radius:6px;box-shadow:0 18px 38px #5C3D2E33;text-align:center;position:relative;opacity:0;filter:blur(8px);transition:all 5.2s cubic-bezier(.16,1,.3,1)}
+.polaroid:nth-child(odd){transform:rotate(-3deg) translateX(-24px)}
+.polaroid:nth-child(even){transform:rotate(3deg) translateX(24px)}
+.polaroid.lihat{opacity:1;filter:blur(0)}
+.polaroid:nth-child(odd).lihat{transform:rotate(-3deg)}
+.polaroid:nth-child(even).lihat{transform:rotate(3deg)}
+.polaroid::before{content:'';position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);width:96px;height:26px;background:rgba(198,161,91,.45);border-left:1px dashed #ffffff90;border-right:1px dashed #ffffff90;z-index:2}
+.polaroid img{width:100%;height:280px;object-fit:cover;display:block}
+.polaroid .year{display:block;margin-top:16px;font-size:10px;letter-spacing:3px;color:var(--terra);font-weight:500}
+.polaroid h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:38px;margin:4px 0 6px;line-height:1.1}
+.polaroid p{font-size:13.5px;line-height:1.7;padding:0 8px}
 
-/* GALERI GESER SAMPING */
-.galeri{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 24px 14px;margin:0 -24px;scrollbar-width:none}
-.galeri::-webkit-scrollbar{display:none}
-.galeri img{width:72%;height:340px;object-fit:cover;border-radius:20px;flex-shrink:0;scroll-snap-align:center;cursor:pointer}
+/* GALERI MOSAIK */
+.galeri{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:104px;gap:9px;margin-top:26px}
+.galeri img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;cursor:pointer}
+.galeri img:nth-child(1){grid-column:span 4;grid-row:span 2}
+.galeri img:nth-child(2){grid-column:span 2;grid-row:span 2}
+.galeri img:nth-child(3){grid-column:span 2}
+.galeri img:nth-child(4){grid-column:span 2}
+.galeri img:nth-child(5){grid-column:span 2;grid-row:span 2}
+.galeri img:nth-child(6){grid-column:span 2;grid-row:span 2}
+
 #lightbox{display:none;position:fixed;inset:0;background:#000000e8;z-index:200;align-items:center;justify-content:center;padding:20px}
 #lightbox img{max-width:100%;max-height:90svh;border-radius:14px}
-
 input,select,textarea{width:100%;padding:15px;margin:7px 0;border:1px solid #5C3D2E4d;border-radius:15px;font-family:'Jost';font-size:15px;background:#ffffffd9;color:var(--coklat);outline:none}
 .ucapan{text-align:left;margin-top:24px;display:grid;gap:11px}
 .ucapan div{background:#ffffffd9;border-left:3px solid var(--terra);border-radius:6px 16px 16px 6px;padding:15px 17px}
@@ -196,25 +195,29 @@ footer{padding:24px 24px 40px;font-size:13px}
 <section>
   <p class="kecil muncul">Our Journey</p>
   <h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Love Story</h2>
-  <div class="timeline">
-    <div class="tl-item muncul kiri">
+  <div class="polaroid-wrap">
+    <div class="polaroid">
       <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700">
-      <span class="year">2022 • AWAL BERTEMU</span><h3>Pertemuan Pertama</h3>
+      <span class="year">2022 • AWAL BERTEMU</span>
+      <h3>Pertemuan Pertama</h3>
       <p>Awal cerita kami dimulai dari pertemuan sederhana yang tidak pernah kami duga akan menjadi sejauh ini.</p>
     </div>
-    <div class="tl-item muncul kiri">
+    <div class="polaroid">
       <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=700">
-      <span class="year">2024 • MENJALIN KASIH</span><h3>Tumbuh Bersama</h3>
+      <span class="year">2024 • MENJALIN KASIH</span>
+      <h3>Tumbuh Bersama</h3>
       <p>Kami belajar saling memahami, saling menguatkan, dan memutuskan melangkah lebih serius.</p>
     </div>
-    <div class="tl-item muncul kiri">
+    <div class="polaroid">
       <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700">
-      <span class="year">2025 • LAMARAN</span><h3>Janji Suci</h3>
+      <span class="year">2025 • LAMARAN</span>
+      <h3>Janji Suci</h3>
       <p>Di hadapan keluarga tercinta, Raka memohon restu. Dan dengan bahagia, Nadia berkata: iya.</p>
     </div>
-    <div class="tl-item muncul kiri">
+    <div class="polaroid">
       <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700">
-      <span class="year">2027 • PERNIKAHAN</span><h3>Selamanya Dimulai</h3>
+      <span class="year">2027 • PERNIKAHAN</span>
+      <h3>Selamanya Dimulai</h3>
       <p>Hari bahagia yang kami nantikan tiba. Bukan lagi aku dan kamu, tapi kita, selamanya.</p>
     </div>
   </div>
@@ -223,7 +226,6 @@ footer{padding:24px 24px 40px;font-size:13px}
 <section class="muncul zoom">
   <p class="kecil">Our Moments</p>
   <h2 style="font-size:44px;margin-top:10px">Galeri</h2>
-  <p style="margin-top:8px;font-size:13px">← geser untuk lihat foto lain →</p>
   <div class="galeri">
     <img onclick="zoomFoto(this)" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700">
     <img onclick="zoomFoto(this)" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700">
@@ -295,7 +297,7 @@ function toggleMusik(){
 const pengamat = new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('lihat'); });
 },{threshold:.14});
-document.querySelectorAll('.muncul,.tiket').forEach(el=>pengamat.observe(el));
+document.querySelectorAll('.muncul,.tiket,.polaroid').forEach(el=>pengamat.observe(el));
 const tujuan = new Date('2027-12-12T08:00:00+07:00').getTime();
 function hitungMundur(){
   let sisa = Math.max(0, Math.floor((tujuan - Date.now())/1000));
