@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>The Wedding Of Raka & Nadia</title>
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -95,7 +96,12 @@ input,select,textarea{width:100%;padding:15px;margin:7px 0;border:1px solid #5C3
 .badge{float:right;font-size:11px;background:#B96A4414;padding:4px 10px;border-radius:99px}
 .atm{background:linear-gradient(135deg,var(--coklat2),var(--terra));color:#fff;border-radius:23px;padding:28px;text-align:left;box-shadow:0 18px 38px #3E2A2040;margin-top:22px;position:relative;overflow:hidden}
 .chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#E7C87E,#B98E45);margin:20px 0}
-.atm h2{font-size:31px;letter-spacing:2px}
+.atm h2{font-size:31px;letter-spacing:2px;color:#fff;text-decoration:none}
+.logo-bank{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:8px 16px;box-shadow:0 6px 16px #0003}
+.logo-bca{font-family:Arial,sans-serif;font-weight:900;font-style:italic;font-size:24px;letter-spacing:1px;color:#0066AE;line-height:1;display:inline-flex;align-items:center}
+.logo-bca::after{content:'';width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:12px solid #0066AE;margin-left:5px}
+.logo-dana{font-family:Arial,sans-serif;font-weight:900;font-size:22px;letter-spacing:1px;color:#108EE9;line-height:1}
+.logo-dana i{font-style:normal;color:#0B6FB8}
 .kado-fisik{background:#ffffffd9;border:2px dashed #C6A15B99;border-radius:23px;padding:28px 22px;margin-top:26px}
 .kado-fisik .ikon{font-size:38px}.kado-fisik h3{font-size:32px;margin:10px 0 6px}
 .kado-fisik .alamat{line-height:1.75;margin-top:8px}.kado-fisik .btn{width:100%}
@@ -247,10 +253,23 @@ footer{padding:24px 24px 40px;font-size:13px}
   <p class="kecil">Tanda Kasih</p>
   <h2 style="font-size:44px;margin-top:10px">Wedding Gift</h2>
   <p style="margin-top:12px;line-height:1.7">Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat melalui:</p>
-  <div class="atm"><p class="kecil">BCA</p><div class="chip"></div><h2>1234 5678 90</h2><p style="margin-top:8px">a.n. Nadia Putri</p></div>
+
+  <div class="atm">
+    <span class="logo-bank"><span class="logo-bca">BCA</span></span>
+    <div class="chip"></div>
+    <h2>1234 5678 90</h2>
+    <p style="margin-top:8px">a.n. Nadia Putri</p>
+  </div>
   <button class="btn" onclick="salin('1234567890')">Salin No. Rekening</button>
-  <div class="atm"><p class="kecil">DANA</p><div class="chip"></div><h2>0812 3456 7890</h2><p style="margin-top:8px">a.n. Raka Pratama</p></div>
+
+  <div class="atm">
+    <span class="logo-bank"><span class="logo-dana">D<i>A</i>NA</span></span>
+    <div class="chip"></div>
+    <h2>0812 3456 7890</h2>
+    <p style="margin-top:8px">a.n. Raka Pratama</p>
+  </div>
   <button class="btn putih" onclick="salin('081234567890')">Salin No. DANA</button>
+
   <div class="kado-fisik">
     <div class="ikon">🎁</div><h3>Kirim Kado Fisik</h3>
     <p><b>Penerima: Nadia Putri</b></p>
