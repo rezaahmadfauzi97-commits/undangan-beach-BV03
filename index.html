@@ -253,7 +253,6 @@ footer{padding:24px 24px 40px;font-size:13px}
   <p class="kecil">Tanda Kasih</p>
   <h2 style="font-size:44px;margin-top:10px">Wedding Gift</h2>
   <p style="margin-top:12px;line-height:1.7">Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat melalui:</p>
-
   <div class="atm">
     <span class="logo-bank"><span class="logo-bca">BCA</span></span>
     <div class="chip"></div>
@@ -261,7 +260,6 @@ footer{padding:24px 24px 40px;font-size:13px}
     <p style="margin-top:8px">a.n. Nadia Putri</p>
   </div>
   <button class="btn" onclick="salin('1234567890')">Salin No. Rekening</button>
-
   <div class="atm">
     <span class="logo-bank"><span class="logo-dana">D<i>A</i>NA</span></span>
     <div class="chip"></div>
@@ -269,7 +267,6 @@ footer{padding:24px 24px 40px;font-size:13px}
     <p style="margin-top:8px">a.n. Raka Pratama</p>
   </div>
   <button class="btn putih" onclick="salin('081234567890')">Salin No. DANA</button>
-
   <div class="kado-fisik">
     <div class="ikon">🎁</div><h3>Kirim Kado Fisik</h3>
     <p><b>Penerima: Nadia Putri</b></p>
@@ -306,6 +303,7 @@ function bukaUndangan(){
   musik.play().catch(()=>{});
   musikBtn.classList.add('muter');
   window.scrollTo({top:0});
+  setTimeout(mulaiAnimasi, 700);
 }
 function toggleMusik(){
   if(musik.paused){ musik.play(); musikBtn.classList.add('muter'); }
@@ -314,7 +312,12 @@ function toggleMusik(){
 const pengamat = new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('lihat'); });
 },{threshold:.14});
-document.querySelectorAll('.muncul,.tiket,.polaroid').forEach(el=>pengamat.observe(el));
+let animasiJalan = false;
+function mulaiAnimasi(){
+  if(animasiJalan) return;
+  animasiJalan = true;
+  document.querySelectorAll('.muncul,.tiket,.polaroid').forEach(el=>pengamat.observe(el));
+}
 const tujuan = new Date('2027-12-12T08:00:00+07:00').getTime();
 function hitungMundur(){
   let sisa = Math.max(0, Math.floor((tujuan - Date.now())/1000));
