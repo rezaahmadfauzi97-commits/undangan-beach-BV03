@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sender Kit • Arga & Laras</title>
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--coklat:#5C3D2E;--coklat2:#3E2A20;--terra:#B96A44;--krem:#FFF8EE;--emas:#C6A15B}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Jost',sans-serif;background:linear-gradient(180deg,#FFF3E2,var(--krem));color:var(--coklat);max-width:560px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:48px;text-align:center;line-height:1.1}
+.sub{text-align:center;letter-spacing:4px;text-transform:uppercase;font-size:11px;margin:6px 0 26px}
+.kartu{background:#fff;border:1px solid #C6A15B66;border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 14px 34px #5C3D2E1a}
+label{display:block;font-weight:500;margin:16px 0 7px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;padding:14px;border:1px solid #5C3D2E40;border-radius:14px;font-family:'Jost';font-size:15px;background:#FFFDF8;color:var(--coklat);outline:none}
+input:focus,textarea:focus{border-color:var(--terra)}
+small{display:block;margin-top:7px;line-height:1.6;opacity:.8}
+.btn{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:99px;background:var(--terra);color:#fff;font-family:'Jost';font-size:16px;font-weight:500;cursor:pointer;border:1px solid var(--emas)}
+.btn:active{transform:scale(.97)}
+.btn.abu{background:#fff;color:var(--coklat)}
+.hasil-head{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 14px}
+.hasil-head h2{font-family:'Cormorant Garamond',serif;font-size:30px}
+.tamu{background:#fff;border:1px solid #C6A15B55;border-left:4px solid var(--terra);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 10px 26px #5C3D2E14}
+.tamu.terkirim{opacity:.55;border-left-color:#3E9B4F}
+.tamu h3{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1}
+.tamu .link{font-size:12.5px;word-break:break-all;background:var(--krem);border:1px dashed #C6A15B88;border-radius:10px;padding:10px;margin:12px 0;line-height:1.6}
+.aksi{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.aksi button,.aksi a{padding:12px 6px;border-radius:99px;border:1px solid var(--emas);font-family:'Jost';font-size:14px;text-align:center;text-decoration:none;cursor:pointer;background:#fff;color:var(--coklat)}
+.aksi .wa{background:#25D366;border-color:#25D366;color:#fff;font-weight:500;grid-column:span 2}
+.kosong{text-align:center;padding:34px 18px;opacity:.75;line-height:1.7}
+footer{text-align:center;font-size:13px;margin-top:34px}
+footer div{width:50px;height:1px;background:var(--emas);margin:0 auto 16px}
+</style>
+</head>
+<body>
+
+<h1>Sender Kit</h1>
+<p class="sub">Arga & Laras</p>
+
+<div class="kartu">
+  <label>Link undangan</label>
+  <input id="baseUrl" placeholder="https://username.github.io/undangan-template-3-beach-sunset/">
+  <small>Otomatis keisi dari alamat halaman ini. Ganti kalo link undangannya beda.</small>
+
+  <label>Isi pesan WhatsApp</label>
+  <textarea id="pesan" rows="11">Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i *{nama}*
+Di tempat
+
+Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:
+
+*Arga & Laras*
+Minggu, 12 Desember 2027
+
+Undangan lengkapnya dapat dibuka melalui link berikut:
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+Kami yang berbahagia,
+Arga & Laras</textarea>
+  <small><b>{nama}</b> dan <b>{link}</b> bakal keganti otomatis per tamu. Jangan dihapus ya.</small>
+
+  <label>Daftar tamu</label>
+  <textarea id="daftar" rows="8" placeholder="Budi Santoso
+Siti Rahma|081234567890
+Keluarga Besar Ahmad|6281234567891"></textarea>
+  <small>Satu tamu satu baris. Kalo ada nomor WA, tulis pake garis tegak: <b>Nama|08xxxxxxxxxx</b>. Tanpa nomor juga bisa, nanti tinggal copy pesannya.</small>
+
+  <button class="btn" onclick="buat()">Buat Link Undangan</button>
+  <button class="btn abu" onclick="unduh()">⬇ Download Semua Link (.txt)</button>
+</div>
+
+<div class="hasil-head">
+  <h2>Daftar Kirim</h2>
+  <span id="jumlah">0 tamu</span>
+</div>
+<div id="hasil"><div class="kosong">Belum ada tamu.<br>Isi daftar di atas, terus klik Buat Link Undangan.</div></div>
+
+<footer>
+  <div></div>
+  Undangan Website by undangandigital.id
+</footer>
+
+<script>
+let dataTamu = [];
+
+// otomatis isi link undangan dari alamat sender.html ini
+document.getElementById('baseUrl').value =
+  location.href.replace(/sender\.html.*$/, '');
+
+function rapikanNomor(nomor){
+  let n = (nomor || '').replace(/[^0-9]/g,'');
+  if(n.startsWith('0')) n = '62' + n.slice(1);
+  return n;
+}
+
+function buat(){
+  const base = document.getElementById('baseUrl').value.trim();
+  const template = document.getElementById('pesan').value;
+  const baris = document.getElementById('daftar').value
+    .split('\n').map(s=>s.trim()).filter(Boolean);
+
+  if(!base){ alert('Isi link undangannya dulu cuy'); return; }
+  if(!baris.length){ alert('Isi daftar tamunya dulu cuy'); return; }
+
+  const pemisah = base.includes('?') ? '&' : '?';
+  dataTamu = baris.map(b=>{
+    const [namaRaw, nomorRaw] = b.split('|');
+    const nama = namaRaw.trim();
+    const nomor = rapikanNomor(nomorRaw);
+    const link = base + pemisah + 'to=' + encodeURIComponent(nama);
+    const pesan = template.replaceAll('{nama}', nama).replaceAll('{link}', link);
+    return {nama, nomor, link, pesan};
+  });
+
+  document.getElementById('jumlah').textContent = dataTamu.length + ' tamu';
+  const hasil = document.getElementById('hasil');
+  hasil.innerHTML = '';
+
+  dataTamu.forEach((t,i)=>{
+    const kotak = document.createElement('div');
+    kotak.className = 'tamu';
+    kotak.innerHTML =
+      '<h3></h3><div class="link"></div><div class="aksi">' +
+      (t.nomor ? '<a class="wa" target="_blank">💬 Kirim via WhatsApp</a>' : '') +
+      '<button data-aksi="pesan">📋 Copy Pesan</button>' +
+      '<button data-aksi="link">🔗 Copy Link</button>' +
+      '<button data-aksi="buka">👀 Lihat Undangan</button>' +
+      '<button data-aksi="tandai">✓ Tandai Terkirim</button>' +
+      '</div>';
+    kotak.querySelector('h3').textContent = (i+1) + '. ' + t.nama;
+    kotak.querySelector('.link').textContent = t.link;
+
+    const wa = kotak.querySelector('.wa');
+    if(wa){
+      wa.href = 'https://wa.me/' + t.nomor + '?text=' + encodeURIComponent(t.pesan);
+      wa.onclick = ()=> kotak.classList.add('terkirim');
+    }
+    kotak.querySelectorAll('button').forEach(btn=>{
+      btn.onclick = ()=>{
+        const aksi = btn.dataset.aksi;
+        if(aksi === 'pesan') salin(t.pesan, 'Pesan buat ' + t.nama + ' kesalin!');
+        if(aksi === 'link') salin(t.link, 'Link buat ' + t.nama + ' kesalin!');
+        if(aksi === 'buka') window.open(t.link, '_blank');
+        if(aksi === 'tandai'){
+          kotak.classList.toggle('terkirim');
+          btn.textContent = kotak.classList.contains('terkirim') ? '↩ Batal Terkirim' : '✓ Tandai Terkirim';
+        }
+      };
+    });
+    hasil.appendChild(kotak);
+  });
+
+  hasil.scrollIntoView({behavior:'smooth'});
+}
+
+function salin(teks, info){
+  navigator.clipboard.writeText(teks).then(()=>alert(info));
+}
+
+function unduh(){
+  if(!dataTamu.length){ alert('Buat link-nya dulu cuy, baru bisa download'); return; }
+  const isi = dataTamu.map((t,i)=>
+    (i+1) + '. ' + t.nama + (t.nomor ? ' (' + t.nomor + ')' : '') + '\n' + t.link
+  ).join('\n\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([isi], {type:'text/plain'}));
+  a.download = 'link-undangan-arga-laras.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
