@@ -140,7 +140,7 @@ input,select,textarea{width:100%;padding:15px;margin:7px 0;border:1px solid #5C3
 #musikBtn{position:fixed;right:18px;bottom:18px;z-index:150;width:50px;height:50px;border-radius:50%;border:1px solid var(--emas);background:var(--terra);color:#fff;font-size:20px;cursor:pointer;display:none;box-shadow:0 10px 25px #0004}
 #musikBtn.muter{animation:putar 3s linear infinite}
 @keyframes putar{to{transform:rotate(360deg)}}
-footer{padding:30px 24px 44px;font-size:13px}
+footer{padding:18px 24px 28px;font-size:13px}
 </style>
 </head>
 <body class="terkunci">
@@ -214,7 +214,7 @@ footer{padding:30px 24px 44px;font-size:13px}
   <button class="btn" onclick="kirimRSVP()">Kirim Ucapan</button>
   <div class="ucapan" id="daftarUcapan"><div><span class="badge">Hadir</span><b>Contoh Tamu</b><p>Selamat ya, lancar sampai hari H!</p></div></div>
 </section>
-<section class="muncul kanan"><p class="kecil">Tanda Kasih</p><h2 style="font-size:44px;margin-top:10px">Wedding Gift</h2>
+<section class="muncul kanan" style="padding-bottom:44px"><p class="kecil">Tanda Kasih</p><h2 style="font-size:44px;margin-top:10px">Wedding Gift</h2>
   <p style="margin-top:12px;line-height:1.7">Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat melalui:</p>
   <div class="atm"><span class="logo-bank"><span class="logo-bca">BCA</span></span><div class="chip"></div><h2>1234 5678 90</h2><p style="margin-top:8px">a.n. Laras Ayuningtyas</p></div>
   <button class="btn" onclick="salin('1234567890')">Salin No. Rekening</button>
@@ -232,7 +232,7 @@ footer{padding:30px 24px 44px;font-size:13px}
   <p style="margin-top:20px" class="kecil">Wassalamu'alaikum Wr. Wb.</p>
   <p style="margin-top:12px">Salam hangat,<br><b>Arga & Laras beserta Keluarga</b></p>
 </div>
-<footer><div style="width:50px;height:1px;background:var(--emas);margin:0 auto 18px"></div>Undangan Website by undangandigital.id</footer>
+<footer><div style="width:50px;height:1px;background:var(--emas);margin:0 auto 12px"></div>Undangan Website by undangandigital.id</footer>
 </div>
 <script>
 const tamu=new URLSearchParams(location.search).get('to');if(tamu)document.getElementById('namaTamu').textContent=tamu;
