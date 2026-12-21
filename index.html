@@ -37,6 +37,8 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .main-bg{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:0;overflow:hidden;background:var(--krem);pointer-events:none}
 .main-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(7px) saturate(.9);transform:scale(1.12)}
 .main-bg::after{content:'';position:absolute;inset:0;background:var(--tint)}
+#matahari{position:fixed;right:14px;top:12dvh;z-index:60;width:20px;height:20px;border-radius:100px;background:radial-gradient(circle at 40% 40%,#FFE9B8,#F2B25C);box-shadow:0 0 18px 6px rgba(242,178,92,.55);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+#matahari.tampil{opacity:1}
 .main-wrap{position:relative;z-index:1;width:100%;overflow-x:hidden}
 .cover{height:100svh;width:100%;max-width:430px;position:fixed;inset:0;left:50%;transform:translateX(-50%);z-index:99;color:#fff;overflow:hidden;background:#3E2A20;transition:transform 1.8s cubic-bezier(.22,1,.36,1),opacity 1.8s ease}
 .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -153,6 +155,7 @@ footer{padding:30px 24px 44px;font-size:13px}
   </div>
 </div>
 <div class="main-bg"><video autoplay muted loop playsinline src="video-pantai.mp4"></video></div>
+<div id="matahari"></div>
 <audio id="musik" loop src="musik.mp3"></audio>
 <button id="musikBtn" onclick="toggleMusik()">♪</button>
 <div class="main-wrap">
@@ -230,12 +233,12 @@ footer{padding:30px 24px 44px;font-size:13px}
 </div>
 <script>
 const tamu=new URLSearchParams(location.search).get('to');if(tamu)document.getElementById('namaTamu').textContent=tamu;
-const musik=document.getElementById('musik'),musikBtn=document.getElementById('musikBtn'),videoCover=document.getElementById('videoCover');
-function bukaUndangan(){document.getElementById('cover').classList.add('buka');document.body.classList.remove('terkunci');musikBtn.style.display='block';musik.play().catch(()=>{});musikBtn.classList.add('muter');window.scrollTo({top:0});setTimeout(mulaiAnimasi,700);setTimeout(()=>videoCover.pause(),2200)}
+const musik=document.getElementById('musik'),musikBtn=document.getElementById('musikBtn'),videoCover=document.getElementById('videoCover'),matahari=document.getElementById('matahari');
+function bukaUndangan(){document.getElementById('cover').classList.add('buka');document.body.classList.remove('terkunci');musikBtn.style.display='block';matahari.classList.add('tampil');musik.play().catch(()=>{});musikBtn.classList.add('muter');window.scrollTo({top:0});setTimeout(mulaiAnimasi,700);setTimeout(()=>videoCover.pause(),2200)}
 function toggleMusik(){if(musik.paused){musik.play();musikBtn.classList.add('muter')}else{musik.pause();musikBtn.classList.remove('muter')}}
 const pengamat=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('lihat');pengamat.unobserve(x.target)}})},{threshold:.14});
 let animasiJalan=false;function mulaiAnimasi(){if(animasiJalan)return;animasiJalan=true;document.querySelectorAll('.muncul,.tiket,.polaroid,.dresscode').forEach(el=>pengamat.observe(el))}
-function senja(){const maks=document.documentElement.scrollHeight-innerHeight;const p=maks>0?Math.min(1,Math.max(0,scrollY/maks)):0;const r=Math.round(255+(233-255)*p),g=Math.round(248+(166-248)*p),b=Math.round(238+(116-238)*p),a=(.88-.06*p).toFixed(3);document.documentElement.style.setProperty('--tint','rgba('+r+','+g+','+b+','+a+')')}
+function senja(){const maks=document.documentElement.scrollHeight-innerHeight;const p=maks>0?Math.min(1,Math.max(0,scrollY/maks)):0;const r=Math.round(255+(233-255)*p),g=Math.round(248+(166-248)*p),b=Math.round(238+(116-238)*p),a=(.88-.06*p).toFixed(3);document.documentElement.style.setProperty('--tint','rgba('+r+','+g+','+b+','+a+')');matahari.style.top=(12+p*70)+'dvh';const hue=Math.round(42-24*p);matahari.style.background='radial-gradient(circle at 40% 40%,hsl('+hue+',100%,86%),hsl('+hue+',88%,'+Math.round(65-10*p)+'%))';matahari.style.boxShadow='0 0 18px 6px hsla('+hue+',88%,60%,.55)'}
 addEventListener('scroll',()=>requestAnimationFrame(senja),{passive:true});senja();
 const tujuan=new Date('2027-12-12T08:00:00+07:00').getTime();
 function hitungMundur(){let s=Math.max(0,Math.floor((tujuan-Date.now())/1000));const p=n=>String(n).padStart(2,'0');hari.textContent=p(Math.floor(s/86400));jam.textContent=p(Math.floor(s/3600)%24);menit.textContent=p(Math.floor(s/60)%60);detik.textContent=p(s%60)}
