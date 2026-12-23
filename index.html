@@ -271,7 +271,37 @@ const tujuan=new Date('2027-12-12T08:00:00+07:00').getTime();
 function hitungMundur(){let s=Math.max(0,Math.floor((tujuan-Date.now())/1000));const p=n=>String(n).padStart(2,'0');hari.textContent=p(Math.floor(s/86400));jam.textContent=p(Math.floor(s/3600)%24);menit.textContent=p(Math.floor(s/60)%60);detik.textContent=p(s%60)}
 hitungMundur();setInterval(hitungMundur,1000);
 function zoomFoto(img){fotoZoom.src=img.src;lightbox.style.display='flex'}
-function kirimRSVP(){const n=rsvpNama.value.trim(),h=rsvpHadir.value,p=rsvpPesan.value.trim();if(!n||!p){alert('Isi nama dan ucapan dulu ya');return}const k=document.createElement('div');k.innerHTML='<span class="badge"></span><b></b><p></p>';k.querySelector('.badge').textContent=h;k.querySelector('b').textContent=n;k.querySelector('p').textContent=p;daftarUcapan.prepend(k);rsvpPesan.value='';alert('Ucapan terkirim, terima kasih!')}
+const RSVP_URL='https://script.google.com/macros/s/AKfycbzgduNICFs_zMuH61Q0NpWl3uj9kvb29V99O5MBuTsq3B3_OFRAaXp9I0RcBA6DTFkz/exec';
+const SLUG='arga-laras';
+function tampilkanUcapan(n,h,p,prepend){
+  const k=document.createElement('div');
+  k.innerHTML='<span class="badge"></span><b></b><p></p>';
+  k.querySelector('.badge').textContent=h;
+  k.querySelector('b').textContent=n;
+  k.querySelector('p').textContent=p;
+  if(prepend)daftarUcapan.prepend(k);else daftarUcapan.append(k);
+}
+async function kirimRSVP(){
+  const n=rsvpNama.value.trim(),h=rsvpHadir.value,j=rsvpJumlah.value,p=rsvpPesan.value.trim();
+  if(!n||!p){alert('Isi nama dan ucapan dulu ya');return}
+  try{
+    await fetch(RSVP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({slug:SLUG,nama:n,hadir:h,jumlah:j,pesan:p})});
+    tampilkanUcapan(n,h,p,true);
+    rsvpPesan.value='';
+    alert('Ucapan terkirim, terima kasih!');
+  }catch(e){alert('Gagal terkirim, coba lagi ya')}
+}
+async function muatUcapan(){
+  try{
+    const r=await fetch(RSVP_URL+'?slug='+SLUG);
+    const j=await r.json();
+    if(j.ok&&j.data.length){
+      daftarUcapan.innerHTML='';
+      j.data.forEach(d=>tampilkanUcapan(d.nama,d.hadir,d.pesan,false));
+    }
+  }catch(e){}
+}
+muatUcapan();
 function salin(t){navigator.clipboard.writeText(t).then(()=>alert('Berhasil disalin: '+t))}
 </script>
 </body>
