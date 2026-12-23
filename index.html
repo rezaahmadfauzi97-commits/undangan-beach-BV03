@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--coklat:#5C3D2E;--coklat2:#3E2A20;--terra:#B96A44;--krem:#FFF8EE;--emas:#C6A15B;--tint:rgba(255,244,226,.38);--terang:1.02;--teks:#5C3D2E;--bayang:rgba(255,248,238,.95);--hue:42}
+:root{--coklat:#5C3D2E;--coklat2:#3E2A20;--terra:#B96A44;--krem:#FFF8EE;--emas:#C6A15B;--tint:rgba(255,244,226,.38);--terang:1.02;--teks:#5C3D2E;--bayang:rgba(255,248,238,.95);--panel:rgba(255,248,238,.62);--hue:42}
 *{margin:0;padding:0;box-sizing:border-box;max-width:100%;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;max-width:430px;margin:0 auto;overflow-x:hidden !important;position:relative;overscroll-behavior-x:none;touch-action:pan-y}
 html{scroll-behavior:smooth;background:#000}
@@ -32,6 +32,10 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600}
 .kecil{letter-spacing:4px;text-transform:uppercase;font-size:11px}
 section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 section>.kecil,section>h2,.orang h3,.orang p,footer{text-shadow:0 1px 3px var(--bayang),0 2px 14px var(--bayang)}
+section>.kecil,section>h2{width:fit-content;margin-left:auto;margin-right:auto;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 18px;border:1px solid rgba(198,161,91,.45);border-radius:99px}
+section>h2{padding:10px 26px}
+.pasangan{background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(198,161,91,.45);border-radius:24px;padding:22px 12px}
+section>p:not(.kecil){background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(198,161,91,.45);border-radius:18px;padding:14px 18px}
 .btn{display:inline-block;margin-top:18px;padding:13px 30px;border-radius:99px;background:var(--terra);color:#fff;text-decoration:none;border:1px solid var(--emas);font-family:'Jost';font-size:15px;cursor:pointer}
 .btn.putih{background:#fff;color:var(--coklat)}
 .btn:active{transform:scale(.96)}
@@ -254,7 +258,7 @@ function senja(){
   root.setProperty('--tint','rgba('+r+','+g+','+b+','+a+')');
   root.setProperty('--terang',(1.02-.42*e).toFixed(3));
   root.setProperty('--hue',Math.round(42-24*p));
-  const q=Math.max(0,(p-.70)/.30);
+  const q=Math.max(0,(p-.45)/.40);
   const tr=Math.round(92+(255-92)*q);
   const tg=Math.round(61+(248-61)*q);
   const tb=Math.round(46+(238-46)*q);
@@ -263,6 +267,10 @@ function senja(){
   const bg2=Math.round(248+(42-248)*q);
   const bb=Math.round(238+(32-238)*q);
   root.setProperty('--bayang','rgba('+br+','+bg2+','+bb+',.95)');
+  const pr=Math.round(255+(62-255)*q);
+  const pg=Math.round(248+(42-248)*q);
+  const pb=Math.round(238+(32-238)*q);
+  root.setProperty('--panel','rgba('+pr+','+pg+','+pb+',.62)');
   matahari.style.top=(8+p*48)+'dvh';
 }
 addEventListener('scroll',()=>requestAnimationFrame(senja),{passive:true});senja();
